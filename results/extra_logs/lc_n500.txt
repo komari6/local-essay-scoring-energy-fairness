@@ -1,0 +1,101 @@
+train=500 val=1000 test=2003 pilot=100
+[check] free VRAM before training: 5.33 GB
+W1127 15:34:46.193000 35920 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 3/198 [00:00<00:22,  8.81it/s]
+Loading weights:  97%|█████████▋| 193/198 [00:00<00:00, 553.77it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 439.35it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.weight                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[codecarbon INFO @ 15:34:47] offline tracker init
+[codecarbon WARNING @ 15:34:47] Multiple instances of codecarbon are allowed to run at the same time.
+  epoch 1 step 0/250 loss=7.098 elapsed=1s free_vram=2.97GB
+  epoch 1 step 200/250 loss=11.277 elapsed=28s free_vram=0.40GB
+[epoch 1] val QWK=0.004
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.43it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.43it/s]
+  epoch 2 step 0/250 loss=0.516 elapsed=56s free_vram=1.80GB
+  epoch 2 step 200/250 loss=0.270 elapsed=84s free_vram=0.40GB
+[epoch 2] val QWK=0.566
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+  epoch 3 step 0/250 loss=0.526 elapsed=111s free_vram=1.35GB
+  epoch 3 step 200/250 loss=0.284 elapsed=139s free_vram=0.06GB
+[epoch 3] val QWK=0.560
+  epoch 4 step 0/250 loss=0.990 elapsed=166s free_vram=0.98GB
+  epoch 4 step 200/250 loss=0.446 elapsed=194s free_vram=0.13GB
+[epoch 4] val QWK=0.733
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.33it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.33it/s]
+  epoch 5 step 0/250 loss=0.311 elapsed=222s free_vram=1.35GB
+  epoch 5 step 200/250 loss=0.024 elapsed=249s free_vram=0.10GB
+[epoch 5] val QWK=0.714
+  epoch 6 step 0/250 loss=0.501 elapsed=275s free_vram=0.88GB
+  epoch 6 step 200/250 loss=0.604 elapsed=302s free_vram=0.01GB
+[epoch 6] val QWK=0.743
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]
+  epoch 7 step 0/250 loss=0.006 elapsed=329s free_vram=0.88GB
+  epoch 7 step 200/250 loss=0.455 elapsed=356s free_vram=0.36GB
+[epoch 7] val QWK=0.747
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]
+  epoch 8 step 0/250 loss=0.166 elapsed=382s free_vram=0.88GB
+  epoch 8 step 200/250 loss=0.228 elapsed=410s free_vram=0.36GB
+[epoch 8] val QWK=0.752
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.53it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.53it/s]
+  epoch 9 step 0/250 loss=0.151 elapsed=436s free_vram=0.88GB
+  epoch 9 step 200/250 loss=0.085 elapsed=464s free_vram=0.01GB
+[epoch 9] val QWK=0.752
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.41it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.41it/s]
+  epoch 10 step 0/250 loss=0.071 elapsed=491s free_vram=1.51GB
+  epoch 10 step 200/250 loss=0.055 elapsed=518s free_vram=0.02GB
+[epoch 10] val QWK=0.750
+[train] 9.1 min, total 18.0 Wh, net 8.5 Wh, best val QWK 0.752
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  24%|██▍       | 49/202 [00:00<00:00, 464.47it/s]
+Loading weights:  48%|████▊     | 96/202 [00:00<00:00, 457.68it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 871.48it/s]
+[test] held-out n=2003 QWK=0.754
+[infer cuda bs=1] QWK=0.805 s/essay=0.025 net Wh/essay=0.00046
+
+Saved to <PROJECT>\pilot\results\deberta-20261127-153442

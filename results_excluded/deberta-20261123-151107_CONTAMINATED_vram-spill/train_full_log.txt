@@ -1,0 +1,106 @@
+train=21625 val=1000 test=2003 pilot=100
+W1123 15:11:10.934000 84160 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 3/198 [00:00<00:27,  6.98it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 449.08it/s]
+[transformers] DebertaV2ForSequenceClassification LOAD REPORT from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.weight                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[codecarbon INFO @ 15:11:15] offline tracker init
+[codecarbon WARNING @ 15:11:15] Multiple instances of codecarbon are allowed to run at the same time.
+  epoch 1 step 0/5407 loss=6.461 elapsed=1s
+  epoch 1 step 200/5407 loss=7.052 elapsed=94s
+  epoch 1 step 400/5407 loss=0.685 elapsed=188s
+  epoch 1 step 600/5407 loss=0.422 elapsed=282s
+  epoch 1 step 800/5407 loss=1.188 elapsed=377s
+  epoch 1 step 1000/5407 loss=0.605 elapsed=470s
+  epoch 1 step 1200/5407 loss=0.858 elapsed=566s
+  epoch 1 step 1400/5407 loss=0.181 elapsed=655s
+  epoch 1 step 1600/5407 loss=0.183 elapsed=748s
+  epoch 1 step 1800/5407 loss=0.680 elapsed=841s
+  epoch 1 step 2000/5407 loss=0.317 elapsed=933s
+  epoch 1 step 2200/5407 loss=0.504 elapsed=1027s
+  epoch 1 step 2400/5407 loss=0.275 elapsed=1119s
+  epoch 1 step 2600/5407 loss=0.680 elapsed=1213s
+  epoch 1 step 2800/5407 loss=0.336 elapsed=1306s
+  epoch 1 step 3000/5407 loss=0.794 elapsed=1395s
+  epoch 1 step 3200/5407 loss=0.331 elapsed=1487s
+  epoch 1 step 3400/5407 loss=0.307 elapsed=1580s
+  epoch 1 step 3600/5407 loss=0.208 elapsed=1672s
+  epoch 1 step 3800/5407 loss=0.547 elapsed=1766s
+  epoch 1 step 4000/5407 loss=0.527 elapsed=1861s
+  epoch 1 step 4200/5407 loss=0.630 elapsed=1951s
+  epoch 1 step 4400/5407 loss=0.354 elapsed=2040s
+  epoch 1 step 4600/5407 loss=0.205 elapsed=2132s
+  epoch 1 step 4800/5407 loss=0.219 elapsed=2227s
+  epoch 1 step 5000/5407 loss=0.456 elapsed=2320s
+  epoch 1 step 5200/5407 loss=0.701 elapsed=2411s
+  epoch 1 step 5400/5407 loss=0.124 elapsed=2503s
+[epoch 1] val QWK=0.803
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.65it/s]
+  epoch 2 step 0/5407 loss=0.159 elapsed=2940s
+  epoch 2 step 200/5407 loss=0.041 elapsed=3129s
+  epoch 2 step 400/5407 loss=0.294 elapsed=3987s
+  epoch 2 step 600/5407 loss=0.259 elapsed=5527s
+  epoch 2 step 800/5407 loss=0.230 elapsed=7435s
+  epoch 2 step 1000/5407 loss=0.091 elapsed=9288s
+  epoch 2 step 1200/5407 loss=0.225 elapsed=11126s
+  epoch 2 step 1400/5407 loss=0.406 elapsed=13050s
+  epoch 2 step 1600/5407 loss=0.539 elapsed=15032s
+  epoch 2 step 1800/5407 loss=0.519 elapsed=16232s
+  epoch 2 step 2000/5407 loss=0.603 elapsed=16695s
+  epoch 2 step 2200/5407 loss=0.147 elapsed=17168s
+  epoch 2 step 2400/5407 loss=0.071 elapsed=17649s
+  epoch 2 step 2600/5407 loss=0.972 elapsed=18113s
+  epoch 2 step 2800/5407 loss=0.190 elapsed=18558s
+  epoch 2 step 3000/5407 loss=0.381 elapsed=19020s
+  epoch 2 step 3200/5407 loss=0.237 elapsed=19478s
+  epoch 2 step 3400/5407 loss=0.105 elapsed=19947s
+  epoch 2 step 3600/5407 loss=0.077 elapsed=20406s
+  epoch 2 step 3800/5407 loss=0.406 elapsed=20871s
+  epoch 2 step 4000/5407 loss=0.222 elapsed=21322s
+  epoch 2 step 4200/5407 loss=0.384 elapsed=21781s
+  epoch 2 step 4400/5407 loss=0.079 elapsed=22243s
+  epoch 2 step 4600/5407 loss=0.101 elapsed=22714s
+  epoch 2 step 4800/5407 loss=0.052 elapsed=23186s
+  epoch 2 step 5000/5407 loss=0.440 elapsed=23639s
+  epoch 2 step 5200/5407 loss=0.273 elapsed=24093s
+  epoch 2 step 5400/5407 loss=0.357 elapsed=24561s
+[epoch 2] val QWK=0.800
+[train] 418.0 min, total 718.6 Wh, net 298.7 Wh, best val QWK 0.803
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  16%|█▌        | 32/202 [00:00<00:00, 319.24it/s]
+Loading weights:  32%|███▏      | 64/202 [00:00<00:00, 212.18it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 629.18it/s]
+[test] held-out n=2003 QWK=0.798
+[infer cuda bs=1] QWK=0.843 s/essay=0.039 net Wh/essay=0.00061
+[infer cuda bs=16] QWK=0.843 s/essay=0.475 net Wh/essay=0.00233
+[infer cpu bs=1] QWK=0.843 s/essay=0.235 net Wh/essay=0.00486
+[infer cpu bs=16] QWK=0.843 s/essay=0.261 net Wh/essay=0.00495
+
+Saved to <PROJECT>\pilot\results\deberta-20261123-151107

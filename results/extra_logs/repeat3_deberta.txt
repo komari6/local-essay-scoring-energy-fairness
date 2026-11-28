@@ -1,0 +1,13 @@
+W1127 18:27:14.821000 24384 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  25%|██▍       | 50/202 [00:00<00:00, 492.13it/s]
+Loading weights:  50%|█████     | 101/202 [00:00<00:00, 485.38it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 871.10it/s]
+[codecarbon INFO @ 18:27:16] offline tracker init
+[codecarbon WARNING @ 18:27:16] Multiple instances of codecarbon are allowed to run at the same time.
+[infer cuda bs=1] QWK=0.834 s/essay=0.028 net Wh/essay=0.00037
+[infer cuda bs=16] QWK=0.834 s/essay=0.025 net Wh/essay=0.00040
+[infer cpu bs=1] QWK=0.834 s/essay=0.396 net Wh/essay=0.00273
+[infer cpu bs=16] QWK=0.834 s/essay=0.396 net Wh/essay=0.00248
+saved <PROJECT>\pilot\results\repeat3-deberta

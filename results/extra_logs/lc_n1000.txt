@@ -1,0 +1,77 @@
+train=1000 val=1000 test=2003 pilot=100
+[check] free VRAM before training: 5.33 GB
+W1127 15:45:49.668000 7176 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 3184.88it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[codecarbon INFO @ 15:45:50] offline tracker init
+[codecarbon WARNING @ 15:45:50] Multiple instances of codecarbon are allowed to run at the same time.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  epoch 1 step 0/500 loss=13.405 elapsed=1s free_vram=2.41GB
+  epoch 1 step 200/500 loss=9.109 elapsed=27s free_vram=0.30GB
+  epoch 1 step 400/500 loss=0.129 elapsed=54s free_vram=0.30GB
+[epoch 1] val QWK=0.609
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.06it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.06it/s]
+  epoch 2 step 0/500 loss=0.254 elapsed=86s free_vram=1.79GB
+  epoch 2 step 200/500 loss=0.315 elapsed=114s free_vram=0.42GB
+  epoch 2 step 400/500 loss=0.514 elapsed=140s free_vram=0.42GB
+[epoch 2] val QWK=0.705
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.56it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.56it/s]
+  epoch 3 step 0/500 loss=0.768 elapsed=173s free_vram=0.88GB
+  epoch 3 step 200/500 loss=0.793 elapsed=199s free_vram=0.01GB
+  epoch 3 step 400/500 loss=0.610 elapsed=227s free_vram=0.01GB
+[epoch 3] val QWK=0.709
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]
+  epoch 4 step 0/500 loss=0.856 elapsed=260s free_vram=0.88GB
+  epoch 4 step 200/500 loss=0.582 elapsed=287s free_vram=0.01GB
+  epoch 4 step 400/500 loss=0.090 elapsed=314s free_vram=0.01GB
+[epoch 4] val QWK=0.686
+  epoch 5 step 0/500 loss=0.098 elapsed=346s free_vram=0.88GB
+  epoch 5 step 200/500 loss=0.020 elapsed=373s free_vram=0.01GB
+  epoch 5 step 400/500 loss=0.303 elapsed=400s free_vram=0.01GB
+[epoch 5] val QWK=0.734
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.55it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.55it/s]
+[train] 7.2 min, total 14.4 Wh, net 7.1 Wh, best val QWK 0.734
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  24%|██▍       | 48/202 [00:00<00:00, 464.59it/s]
+Loading weights:  47%|████▋     | 95/202 [00:00<00:00, 363.80it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 789.04it/s]
+[test] held-out n=2003 QWK=0.748
+[infer cuda bs=1] QWK=0.759 s/essay=0.028 net Wh/essay=0.00030
+
+Saved to <PROJECT>\pilot\results\deberta-20261127-154546

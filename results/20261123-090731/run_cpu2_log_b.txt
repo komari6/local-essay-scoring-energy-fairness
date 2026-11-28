@@ -1,0 +1,226 @@
+Sample: 100 essays; human score distribution:
+score
+1     8
+2    27
+3    27
+4    22
+5     8
+6     8
+Name: count, dtype: int64
+Selected llama.cpp-win-x86_64-avx2@2.80.1 for GGUF
+[load] google/gemma-4-e4b on cpu:
+[K[?25hModel loaded successfully in 28.47s.
+(5.89 GiB)
+To use the model in the API/SDK, use the identifier "google/gemma-4-e4b".
+[check] google_gemma-4-e4b__cpu: VRAM in use after load = 15 MiB
+  google_gemma-4-e4b__cpu 1/100 human=? pred=3
+  google_gemma-4-e4b__cpu 2/100 human=? pred=3
+  google_gemma-4-e4b__cpu 3/100 human=? pred=5
+  google_gemma-4-e4b__cpu 4/100 human=? pred=3
+  google_gemma-4-e4b__cpu 5/100 human=? pred=3
+  google_gemma-4-e4b__cpu 6/100 human=? pred=3
+  google_gemma-4-e4b__cpu 7/100 human=? pred=3
+  google_gemma-4-e4b__cpu 8/100 human=? pred=3
+  google_gemma-4-e4b__cpu 9/100 human=? pred=3
+  google_gemma-4-e4b__cpu 10/100 human=? pred=4
+  google_gemma-4-e4b__cpu 11/100 human=? pred=3
+  google_gemma-4-e4b__cpu 12/100 human=? pred=3
+  google_gemma-4-e4b__cpu 13/100 human=? pred=4
+  google_gemma-4-e4b__cpu 14/100 human=? pred=3
+  google_gemma-4-e4b__cpu 15/100 human=? pred=4
+  google_gemma-4-e4b__cpu 16/100 human=? pred=4
+  google_gemma-4-e4b__cpu 17/100 human=? pred=4
+  google_gemma-4-e4b__cpu 18/100 human=? pred=3
+  google_gemma-4-e4b__cpu 19/100 human=? pred=5
+  google_gemma-4-e4b__cpu 20/100 human=? pred=3
+  google_gemma-4-e4b__cpu 21/100 human=? pred=3
+  google_gemma-4-e4b__cpu 22/100 human=? pred=3
+  google_gemma-4-e4b__cpu 23/100 human=? pred=3
+  google_gemma-4-e4b__cpu 24/100 human=? pred=3
+  google_gemma-4-e4b__cpu 25/100 human=? pred=5
+  google_gemma-4-e4b__cpu 26/100 human=? pred=2
+  google_gemma-4-e4b__cpu 27/100 human=? pred=3
+  google_gemma-4-e4b__cpu 28/100 human=? pred=5
+  google_gemma-4-e4b__cpu 29/100 human=? pred=3
+  google_gemma-4-e4b__cpu 30/100 human=? pred=3
+  google_gemma-4-e4b__cpu 31/100 human=? pred=4
+  google_gemma-4-e4b__cpu 32/100 human=? pred=4
+  google_gemma-4-e4b__cpu 33/100 human=? pred=4
+  google_gemma-4-e4b__cpu 34/100 human=? pred=3
+  google_gemma-4-e4b__cpu 35/100 human=? pred=5
+  google_gemma-4-e4b__cpu 36/100 human=? pred=4
+  google_gemma-4-e4b__cpu 37/100 human=? pred=4
+  google_gemma-4-e4b__cpu 38/100 human=? pred=5
+  google_gemma-4-e4b__cpu 39/100 human=? pred=3
+  google_gemma-4-e4b__cpu 40/100 human=? pred=4
+  google_gemma-4-e4b__cpu 41/100 human=? pred=3
+  google_gemma-4-e4b__cpu 42/100 human=? pred=5
+  google_gemma-4-e4b__cpu 43/100 human=? pred=4
+  google_gemma-4-e4b__cpu 44/100 human=? pred=3
+  google_gemma-4-e4b__cpu 45/100 human=? pred=5
+  google_gemma-4-e4b__cpu 46/100 human=? pred=3
+  google_gemma-4-e4b__cpu 47/100 human=? pred=5
+  google_gemma-4-e4b__cpu 48/100 human=? pred=3
+  google_gemma-4-e4b__cpu 49/100 human=? pred=3
+  google_gemma-4-e4b__cpu 50/100 human=? pred=3
+  google_gemma-4-e4b__cpu 51/100 human=? pred=5
+  google_gemma-4-e4b__cpu 52/100 human=? pred=4
+  google_gemma-4-e4b__cpu 53/100 human=? pred=4
+  google_gemma-4-e4b__cpu 54/100 human=? pred=4
+  google_gemma-4-e4b__cpu 55/100 human=? pred=3
+  google_gemma-4-e4b__cpu 56/100 human=? pred=4
+  google_gemma-4-e4b__cpu 57/100 human=? pred=3
+  google_gemma-4-e4b__cpu 58/100 human=? pred=4
+  google_gemma-4-e4b__cpu 59/100 human=? pred=3
+  google_gemma-4-e4b__cpu 60/100 human=? pred=5
+  google_gemma-4-e4b__cpu 61/100 human=? pred=3
+  google_gemma-4-e4b__cpu 62/100 human=? pred=4
+  google_gemma-4-e4b__cpu 63/100 human=? pred=3
+  google_gemma-4-e4b__cpu 64/100 human=? pred=5
+  google_gemma-4-e4b__cpu 65/100 human=? pred=3
+  google_gemma-4-e4b__cpu 66/100 human=? pred=4
+  google_gemma-4-e4b__cpu 67/100 human=? pred=5
+  google_gemma-4-e4b__cpu 68/100 human=? pred=3
+  google_gemma-4-e4b__cpu 69/100 human=? pred=5
+  google_gemma-4-e4b__cpu 70/100 human=? pred=3
+  google_gemma-4-e4b__cpu 71/100 human=? pred=3
+  google_gemma-4-e4b__cpu 72/100 human=? pred=3
+  google_gemma-4-e4b__cpu 73/100 human=? pred=4
+  google_gemma-4-e4b__cpu 74/100 human=? pred=5
+  google_gemma-4-e4b__cpu 75/100 human=? pred=4
+  google_gemma-4-e4b__cpu 76/100 human=? pred=3
+  google_gemma-4-e4b__cpu 77/100 human=? pred=3
+  google_gemma-4-e4b__cpu 78/100 human=? pred=5
+  google_gemma-4-e4b__cpu 79/100 human=? pred=3
+  google_gemma-4-e4b__cpu 80/100 human=? pred=4
+  google_gemma-4-e4b__cpu 81/100 human=? pred=4
+  google_gemma-4-e4b__cpu 82/100 human=? pred=3
+  google_gemma-4-e4b__cpu 83/100 human=? pred=3
+  google_gemma-4-e4b__cpu 84/100 human=? pred=3
+  google_gemma-4-e4b__cpu 85/100 human=? pred=3
+  google_gemma-4-e4b__cpu 86/100 human=? pred=3
+  google_gemma-4-e4b__cpu 87/100 human=? pred=5
+  google_gemma-4-e4b__cpu 88/100 human=? pred=4
+  google_gemma-4-e4b__cpu 89/100 human=? pred=3
+  google_gemma-4-e4b__cpu 90/100 human=? pred=3
+  google_gemma-4-e4b__cpu 91/100 human=? pred=4
+  google_gemma-4-e4b__cpu 92/100 human=? pred=5
+  google_gemma-4-e4b__cpu 93/100 human=? pred=3
+  google_gemma-4-e4b__cpu 94/100 human=? pred=3
+  google_gemma-4-e4b__cpu 95/100 human=? pred=3
+  google_gemma-4-e4b__cpu 96/100 human=? pred=3
+  google_gemma-4-e4b__cpu 97/100 human=? pred=3
+  google_gemma-4-e4b__cpu 98/100 human=? pred=5
+  google_gemma-4-e4b__cpu 99/100 human=? pred=5
+  google_gemma-4-e4b__cpu 100/100 human=? pred=3
+[google_gemma-4-e4b__cpu] QWK=0.6137693115344233  parsed=100/100  net Wh/essay=0.0675
+Already selected llama.cpp-win-x86_64-avx2@2.80.1 for GGUF
+[load] qwen/qwen3.5-9b on cpu:
+en/qwen3.5-9b 83% ⠼[?25l
+[K[?25hModel loaded successfully in 31.74s.
+(6.10 GiB)
+To use the model in the API/SDK, use the identifier "qwen/qwen3.5-9b".
+[check] qwen_qwen3.5-9b__cpu: VRAM in use after load = 15 MiB
+  qwen_qwen3.5-9b__cpu 1/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 2/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 3/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 4/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 5/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 6/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 7/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 8/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 9/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 10/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 11/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 12/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 13/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 14/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 15/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 16/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 17/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 18/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 19/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 20/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 21/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 22/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 23/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 24/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 25/100 human=? pred=5
+  qwen_qwen3.5-9b__cpu 26/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 27/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 28/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 29/100 human=? pred=1
+  qwen_qwen3.5-9b__cpu 30/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 31/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 32/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 33/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 34/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 35/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 36/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 37/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 38/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 39/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 40/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 41/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 42/100 human=? pred=5
+  qwen_qwen3.5-9b__cpu 43/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 44/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 45/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 46/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 47/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 48/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 49/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 50/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 51/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 52/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 53/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 54/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 55/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 56/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 57/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 58/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 59/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 60/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 61/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 62/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 63/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 64/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 65/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 66/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 67/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 68/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 69/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 70/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 71/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 72/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 73/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 74/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 75/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 76/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 77/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 78/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 79/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 80/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 81/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 82/100 human=? pred=1
+  qwen_qwen3.5-9b__cpu 83/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 84/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 85/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 86/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 87/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 88/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 89/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 90/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 91/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 92/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 93/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 94/100 human=? pred=3
+  qwen_qwen3.5-9b__cpu 95/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 96/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 97/100 human=? pred=2
+  qwen_qwen3.5-9b__cpu 98/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 99/100 human=? pred=4
+  qwen_qwen3.5-9b__cpu 100/100 human=? pred=2
+[qwen_qwen3.5-9b__cpu] QWK=0.6631899174272056  parsed=100/100  net Wh/essay=0.1350
+Saved to <PROJECT>\pilot\results\20261123-090731
+Selected llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.80.1 for GGUF

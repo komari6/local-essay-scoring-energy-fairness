@@ -1,0 +1,71 @@
+train=2000 val=1000 test=2003 pilot=100
+[check] free VRAM before training: 5.33 GB
+W1127 15:54:59.805000 39552 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 4111.94it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[codecarbon INFO @ 15:55:01] offline tracker init
+[codecarbon WARNING @ 15:55:01] Multiple instances of codecarbon are allowed to run at the same time.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  epoch 1 step 0/1000 loss=10.790 elapsed=1s free_vram=2.41GB
+  epoch 1 step 200/1000 loss=2.055 elapsed=27s free_vram=0.01GB
+  epoch 1 step 400/1000 loss=0.772 elapsed=55s free_vram=0.01GB
+  epoch 1 step 600/1000 loss=0.272 elapsed=81s free_vram=0.01GB
+  epoch 1 step 800/1000 loss=1.868 elapsed=108s free_vram=0.01GB
+[epoch 1] val QWK=0.680
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.00it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.00it/s]
+  epoch 2 step 0/1000 loss=0.075 elapsed=155s free_vram=0.91GB
+  epoch 2 step 200/1000 loss=0.059 elapsed=181s free_vram=0.00GB
+  epoch 2 step 400/1000 loss=0.198 elapsed=208s free_vram=0.00GB
+  epoch 2 step 600/1000 loss=0.075 elapsed=235s free_vram=0.00GB
+  epoch 2 step 800/1000 loss=0.237 elapsed=262s free_vram=0.00GB
+[epoch 2] val QWK=0.695
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.57it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.57it/s]
+  epoch 3 step 0/1000 loss=0.466 elapsed=308s free_vram=0.88GB
+  epoch 3 step 200/1000 loss=1.070 elapsed=336s free_vram=0.08GB
+  epoch 3 step 400/1000 loss=0.054 elapsed=362s free_vram=0.08GB
+  epoch 3 step 600/1000 loss=0.082 elapsed=389s free_vram=0.08GB
+  epoch 3 step 800/1000 loss=0.279 elapsed=415s free_vram=0.08GB
+[epoch 3] val QWK=0.733
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.76it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.76it/s]
+[train] 7.7 min, total 15.3 Wh, net 7.5 Wh, best val QWK 0.733
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 46/202 [00:00<00:00, 443.39it/s]
+Loading weights:  45%|████▌     | 91/202 [00:00<00:00, 433.24it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 952.15it/s]
+[test] held-out n=2003 QWK=0.748
+[infer cuda bs=1] QWK=0.767 s/essay=0.024 net Wh/essay=0.00037
+
+Saved to <PROJECT>\pilot\results\deberta-20261127-155456

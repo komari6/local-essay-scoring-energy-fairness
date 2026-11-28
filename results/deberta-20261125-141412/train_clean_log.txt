@@ -1,0 +1,160 @@
+train=21625 val=1000 test=2003 pilot=100
+[check] free VRAM before training: 5.33 GB
+W1125 14:14:15.661000 30224 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 3262.96it/s]
+[transformers] DebertaV2ForSequenceClassification LOAD REPORT from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[codecarbon INFO @ 14:14:20] offline tracker init
+[codecarbon WARNING @ 14:14:20] Multiple instances of codecarbon are allowed to run at the same time.
+  epoch 1 step 0/10813 loss=2.891 elapsed=1s free_vram=3.23GB
+  epoch 1 step 200/10813 loss=6.504 elapsed=29s free_vram=0.01GB
+  epoch 1 step 400/10813 loss=9.499 elapsed=57s free_vram=0.01GB
+  epoch 1 step 600/10813 loss=0.821 elapsed=85s free_vram=0.01GB
+  epoch 1 step 800/10813 loss=0.389 elapsed=113s free_vram=0.01GB
+  epoch 1 step 1000/10813 loss=0.522 elapsed=141s free_vram=0.01GB
+  epoch 1 step 1200/10813 loss=0.282 elapsed=169s free_vram=0.01GB
+  epoch 1 step 1400/10813 loss=0.655 elapsed=196s free_vram=0.01GB
+  epoch 1 step 1600/10813 loss=2.298 elapsed=223s free_vram=0.01GB
+  epoch 1 step 1800/10813 loss=0.140 elapsed=250s free_vram=0.01GB
+  epoch 1 step 2000/10813 loss=0.054 elapsed=278s free_vram=0.01GB
+  epoch 1 step 2200/10813 loss=0.987 elapsed=305s free_vram=0.01GB
+  epoch 1 step 2400/10813 loss=0.535 elapsed=333s free_vram=0.01GB
+  epoch 1 step 2600/10813 loss=0.615 elapsed=360s free_vram=0.01GB
+  epoch 1 step 2800/10813 loss=0.034 elapsed=387s free_vram=0.01GB
+  epoch 1 step 3000/10813 loss=0.331 elapsed=414s free_vram=0.01GB
+  epoch 1 step 3200/10813 loss=0.792 elapsed=441s free_vram=0.01GB
+  epoch 1 step 3400/10813 loss=1.117 elapsed=469s free_vram=0.01GB
+  epoch 1 step 3600/10813 loss=0.124 elapsed=496s free_vram=0.01GB
+  epoch 1 step 3800/10813 loss=0.173 elapsed=523s free_vram=0.01GB
+  epoch 1 step 4000/10813 loss=0.374 elapsed=550s free_vram=0.01GB
+  epoch 1 step 4200/10813 loss=0.264 elapsed=577s free_vram=0.01GB
+  epoch 1 step 4400/10813 loss=0.459 elapsed=604s free_vram=0.01GB
+  epoch 1 step 4600/10813 loss=0.792 elapsed=631s free_vram=0.01GB
+  epoch 1 step 4800/10813 loss=0.195 elapsed=658s free_vram=0.01GB
+  epoch 1 step 5000/10813 loss=1.434 elapsed=685s free_vram=0.01GB
+  epoch 1 step 5200/10813 loss=0.159 elapsed=712s free_vram=0.01GB
+  epoch 1 step 5400/10813 loss=0.021 elapsed=739s free_vram=0.01GB
+  epoch 1 step 5600/10813 loss=0.837 elapsed=767s free_vram=0.01GB
+  epoch 1 step 5800/10813 loss=0.821 elapsed=793s free_vram=0.01GB
+  epoch 1 step 6000/10813 loss=1.765 elapsed=820s free_vram=0.01GB
+  epoch 1 step 6200/10813 loss=0.441 elapsed=848s free_vram=0.01GB
+  epoch 1 step 6400/10813 loss=1.770 elapsed=875s free_vram=0.01GB
+  epoch 1 step 6600/10813 loss=0.333 elapsed=903s free_vram=0.01GB
+  epoch 1 step 6800/10813 loss=0.572 elapsed=930s free_vram=0.01GB
+  epoch 1 step 7000/10813 loss=0.979 elapsed=956s free_vram=0.01GB
+  epoch 1 step 7200/10813 loss=0.134 elapsed=983s free_vram=0.01GB
+  epoch 1 step 7400/10813 loss=0.045 elapsed=1011s free_vram=0.01GB
+  epoch 1 step 7600/10813 loss=0.299 elapsed=1038s free_vram=0.01GB
+  epoch 1 step 7800/10813 loss=0.008 elapsed=1067s free_vram=0.01GB
+  epoch 1 step 8000/10813 loss=0.982 elapsed=1095s free_vram=0.01GB
+  epoch 1 step 8200/10813 loss=0.584 elapsed=1122s free_vram=0.01GB
+  epoch 1 step 8400/10813 loss=0.486 elapsed=1149s free_vram=0.01GB
+  epoch 1 step 8600/10813 loss=0.254 elapsed=1176s free_vram=0.01GB
+  epoch 1 step 8800/10813 loss=0.005 elapsed=1203s free_vram=0.01GB
+  epoch 1 step 9000/10813 loss=0.592 elapsed=1231s free_vram=0.01GB
+  epoch 1 step 9200/10813 loss=0.264 elapsed=1257s free_vram=0.01GB
+  epoch 1 step 9400/10813 loss=0.243 elapsed=1285s free_vram=0.01GB
+  epoch 1 step 9600/10813 loss=0.475 elapsed=1312s free_vram=0.01GB
+  epoch 1 step 9800/10813 loss=0.475 elapsed=1340s free_vram=0.01GB
+  epoch 1 step 10000/10813 loss=0.763 elapsed=1367s free_vram=0.01GB
+  epoch 1 step 10200/10813 loss=0.564 elapsed=1394s free_vram=0.01GB
+  epoch 1 step 10400/10813 loss=0.819 elapsed=1422s free_vram=0.01GB
+  epoch 1 step 10600/10813 loss=0.233 elapsed=1450s free_vram=0.01GB
+  epoch 1 step 10800/10813 loss=0.177 elapsed=1477s free_vram=0.01GB
+[epoch 1] val QWK=0.793
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.59it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.59it/s]
+  epoch 2 step 0/10813 loss=0.084 elapsed=1499s free_vram=0.86GB
+  epoch 2 step 200/10813 loss=0.076 elapsed=1527s free_vram=0.01GB
+  epoch 2 step 400/10813 loss=0.096 elapsed=1554s free_vram=0.01GB
+  epoch 2 step 600/10813 loss=0.463 elapsed=1582s free_vram=0.01GB
+  epoch 2 step 800/10813 loss=0.118 elapsed=1610s free_vram=0.01GB
+  epoch 2 step 1000/10813 loss=0.188 elapsed=1637s free_vram=0.01GB
+  epoch 2 step 1200/10813 loss=0.182 elapsed=1664s free_vram=0.01GB
+  epoch 2 step 1400/10813 loss=0.215 elapsed=1691s free_vram=0.01GB
+  epoch 2 step 1600/10813 loss=0.112 elapsed=1718s free_vram=0.01GB
+  epoch 2 step 1800/10813 loss=0.043 elapsed=1745s free_vram=0.01GB
+  epoch 2 step 2000/10813 loss=0.032 elapsed=1772s free_vram=0.01GB
+  epoch 2 step 2200/10813 loss=0.005 elapsed=1799s free_vram=0.01GB
+  epoch 2 step 2400/10813 loss=0.376 elapsed=1827s free_vram=0.01GB
+  epoch 2 step 2600/10813 loss=0.552 elapsed=1854s free_vram=0.01GB
+  epoch 2 step 2800/10813 loss=0.153 elapsed=1882s free_vram=0.01GB
+  epoch 2 step 3000/10813 loss=0.198 elapsed=1916s free_vram=0.01GB
+  epoch 2 step 3200/10813 loss=0.782 elapsed=1944s free_vram=0.01GB
+  epoch 2 step 3400/10813 loss=0.405 elapsed=1978s free_vram=0.01GB
+  epoch 2 step 3600/10813 loss=0.455 elapsed=2010s free_vram=0.01GB
+  epoch 2 step 3800/10813 loss=0.267 elapsed=2040s free_vram=0.01GB
+  epoch 2 step 4000/10813 loss=0.460 elapsed=2069s free_vram=0.01GB
+  epoch 2 step 4200/10813 loss=0.081 elapsed=2096s free_vram=0.01GB
+  epoch 2 step 4400/10813 loss=0.213 elapsed=2125s free_vram=0.01GB
+  epoch 2 step 4600/10813 loss=0.692 elapsed=2163s free_vram=0.01GB
+  epoch 2 step 4800/10813 loss=0.076 elapsed=2193s free_vram=0.01GB
+  epoch 2 step 5000/10813 loss=0.133 elapsed=2224s free_vram=0.01GB
+  epoch 2 step 5200/10813 loss=1.706 elapsed=2254s free_vram=0.01GB
+  epoch 2 step 5400/10813 loss=0.110 elapsed=2282s free_vram=0.01GB
+  epoch 2 step 5600/10813 loss=0.028 elapsed=2313s free_vram=0.01GB
+  epoch 2 step 5800/10813 loss=0.141 elapsed=2342s free_vram=0.01GB
+  epoch 2 step 6000/10813 loss=0.802 elapsed=2374s free_vram=0.01GB
+  epoch 2 step 6200/10813 loss=0.052 elapsed=2404s free_vram=0.01GB
+  epoch 2 step 6400/10813 loss=0.168 elapsed=2433s free_vram=0.01GB
+  epoch 2 step 6600/10813 loss=0.282 elapsed=2461s free_vram=0.01GB
+  epoch 2 step 6800/10813 loss=0.152 elapsed=2491s free_vram=0.01GB
+  epoch 2 step 7000/10813 loss=0.194 elapsed=2524s free_vram=0.01GB
+  epoch 2 step 7200/10813 loss=0.309 elapsed=2554s free_vram=0.01GB
+  epoch 2 step 7400/10813 loss=0.201 elapsed=2587s free_vram=0.01GB
+  epoch 2 step 7600/10813 loss=0.182 elapsed=2617s free_vram=0.01GB
+  epoch 2 step 7800/10813 loss=0.324 elapsed=2648s free_vram=0.01GB
+  epoch 2 step 8000/10813 loss=0.395 elapsed=2681s free_vram=0.01GB
+  epoch 2 step 8200/10813 loss=0.133 elapsed=2715s free_vram=0.01GB
+  epoch 2 step 8400/10813 loss=0.067 elapsed=2748s free_vram=0.01GB
+  epoch 2 step 8600/10813 loss=0.602 elapsed=2779s free_vram=0.01GB
+  epoch 2 step 8800/10813 loss=0.110 elapsed=2808s free_vram=0.01GB
+  epoch 2 step 9000/10813 loss=0.953 elapsed=2837s free_vram=0.01GB
+  epoch 2 step 9200/10813 loss=0.068 elapsed=2865s free_vram=0.01GB
+  epoch 2 step 9400/10813 loss=0.329 elapsed=2894s free_vram=0.01GB
+  epoch 2 step 9600/10813 loss=0.206 elapsed=2922s free_vram=0.01GB
+  epoch 2 step 9800/10813 loss=0.958 elapsed=2950s free_vram=0.01GB
+  epoch 2 step 10000/10813 loss=0.909 elapsed=2979s free_vram=0.01GB
+  epoch 2 step 10200/10813 loss=0.111 elapsed=3008s free_vram=0.01GB
+  epoch 2 step 10400/10813 loss=0.517 elapsed=3035s free_vram=0.01GB
+  epoch 2 step 10600/10813 loss=0.173 elapsed=3063s free_vram=0.00GB
+  epoch 2 step 10800/10813 loss=0.519 elapsed=3092s free_vram=0.00GB
+[epoch 2] val QWK=0.791
+[train] 52.0 min, total 102.6 Wh, net 49.0 Wh, best val QWK 0.793
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 37/202 [00:00<00:00, 365.73it/s]
+Loading weights:  37%|███▋      | 74/202 [00:00<00:00, 262.58it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 627.44it/s]
+[test] held-out n=2003 QWK=0.795
+[infer cuda bs=1] QWK=0.834 s/essay=0.029 net Wh/essay=0.00027
+[infer cuda bs=16] QWK=0.834 s/essay=0.026 net Wh/essay=0.00033
+[infer cpu bs=1] QWK=0.834 s/essay=0.683 net Wh/essay=0.00255
+[infer cpu bs=16] QWK=0.834 s/essay=0.535 net Wh/essay=0.00329
+
+Saved to <PROJECT>\pilot\results\deberta-20261125-141412
