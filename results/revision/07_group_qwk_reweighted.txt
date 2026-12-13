@@ -1,0 +1,295 @@
+# Q7: within-group QWK reweighted to a common score mix, with bootstrap intervals for each group, for the spread
+# Source: 07_group_qwk_reweighted.py; EXPLORATORY (reweighted values).
+asis.fair.deberta.max_qwk_gap = 0.0923786    # registry fair.deberta.max_qwk_gap = 0.0923786
+asis.fair.qwen9b.max_qwk_gap = 0.16642    # registry fair.qwen9b.max_qwk_gap = 0.16642
+asis.fair.gemma.max_qwk_gap = 0.166951    # registry fair.gemma.max_qwk_gap = 0.166951
+#
+# deberta: group | n | QWK (as coded) | QWK reweighted [95%] | score levels absent
+#   ell | 266 | 0.721 | 0.769 [0.661, 0.839] | 1
+r1.q7.deberta.ell.qwk = 0.720943
+r1.q7.deberta.ell.qwk_rw = 0.769372
+r1.q7.deberta.ell.qwk_rw.lo = 0.661419
+r1.q7.deberta.ell.qwk_rw.hi = 0.838887
+r1.q7.deberta.ell.n_missing_levels = 1
+#   not_ell | 1701 | 0.796 | 0.795 [0.777, 0.811] | 0
+r1.q7.deberta.not_ell.qwk = 0.796007
+r1.q7.deberta.not_ell.qwk_rw = 0.794811
+r1.q7.deberta.not_ell.qwk_rw.lo = 0.777066
+r1.q7.deberta.not_ell.qwk_rw.hi = 0.810895
+r1.q7.deberta.not_ell.n_missing_levels = 0
+#   female | 950 | 0.773 | 0.778 [0.753, 0.799] | 0
+r1.q7.deberta.female.qwk = 0.772719
+r1.q7.deberta.female.qwk_rw = 0.777764
+r1.q7.deberta.female.qwk_rw.lo = 0.753051
+r1.q7.deberta.female.qwk_rw.hi = 0.79923
+r1.q7.deberta.female.n_missing_levels = 0
+#   male | 1053 | 0.809 | 0.805 [0.785, 0.825] | 0
+r1.q7.deberta.male.qwk = 0.80869
+r1.q7.deberta.male.qwk_rw = 0.80542
+r1.q7.deberta.male.qwk_rw.lo = 0.784728
+r1.q7.deberta.male.qwk_rw.hi = 0.824778
+r1.q7.deberta.male.n_missing_levels = 0
+#   econ | 1052 | 0.781 | 0.794 [0.771, 0.814] | 0
+r1.q7.deberta.econ.qwk = 0.781434
+r1.q7.deberta.econ.qwk_rw = 0.793587
+r1.q7.deberta.econ.qwk_rw.lo = 0.770579
+r1.q7.deberta.econ.qwk_rw.hi = 0.813772
+r1.q7.deberta.econ.n_missing_levels = 0
+#   not_econ | 625 | 0.813 | 0.807 [0.779, 0.833] | 0
+r1.q7.deberta.not_econ.qwk = 0.813321
+r1.q7.deberta.not_econ.qwk_rw = 0.807337
+r1.q7.deberta.not_econ.qwk_rw.lo = 0.779296
+r1.q7.deberta.not_econ.qwk_rw.hi = 0.833311
+r1.q7.deberta.not_econ.n_missing_levels = 0
+#   disability | 244 | 0.753 | 0.806 [0.747, 0.844] | 1
+r1.q7.deberta.disability.qwk = 0.753142
+r1.q7.deberta.disability.qwk_rw = 0.806137
+r1.q7.deberta.disability.qwk_rw.lo = 0.747318
+r1.q7.deberta.disability.qwk_rw.hi = 0.843865
+r1.q7.deberta.disability.n_missing_levels = 1
+#   not_disability | 1433 | 0.794 | 0.797 [0.777, 0.816] | 0
+r1.q7.deberta.not_disability.qwk = 0.793985
+r1.q7.deberta.not_disability.qwk_rw = 0.797099
+r1.q7.deberta.not_disability.qwk_rw.lo = 0.777421
+r1.q7.deberta.not_disability.qwk_rw.hi = 0.815933
+r1.q7.deberta.not_disability.n_missing_levels = 0
+#   asian | 110 | 0.770 | 0.723 [0.648, 0.792] | 0
+r1.q7.deberta.asian.qwk = 0.770457
+r1.q7.deberta.asian.qwk_rw = 0.723241
+r1.q7.deberta.asian.qwk_rw.lo = 0.64824
+r1.q7.deberta.asian.qwk_rw.hi = 0.791709
+r1.q7.deberta.asian.n_missing_levels = 0
+#   black | 364 | 0.763 | 0.782 [0.735, 0.824] | 1
+r1.q7.deberta.black.qwk = 0.763433
+r1.q7.deberta.black.qwk_rw = 0.782484
+r1.q7.deberta.black.qwk_rw.lo = 0.735083
+r1.q7.deberta.black.qwk_rw.hi = 0.823828
+r1.q7.deberta.black.n_missing_levels = 1
+#   hispanic | 615 | 0.812 | 0.817 [0.793, 0.840] | 0
+r1.q7.deberta.hispanic.qwk = 0.81233
+r1.q7.deberta.hispanic.qwk_rw = 0.817302
+r1.q7.deberta.hispanic.qwk_rw.lo = 0.793033
+r1.q7.deberta.hispanic.qwk_rw.hi = 0.840031
+r1.q7.deberta.hispanic.n_missing_levels = 0
+#   two_or_more | 111 | 0.782 | 0.800 [0.745, 0.847] | 1
+r1.q7.deberta.two_or_more.qwk = 0.781683
+r1.q7.deberta.two_or_more.qwk_rw = 0.800408
+r1.q7.deberta.two_or_more.qwk_rw.lo = 0.744985
+r1.q7.deberta.two_or_more.qwk_rw.hi = 0.846687
+r1.q7.deberta.two_or_more.n_missing_levels = 1
+#   white | 790 | 0.789 | 0.777 [0.750, 0.800] | 0
+r1.q7.deberta.white.qwk = 0.788997
+r1.q7.deberta.white.qwk_rw = 0.776918
+r1.q7.deberta.white.qwk_rw.lo = 0.749936
+r1.q7.deberta.white.qwk_rw.hi = 0.799985
+r1.q7.deberta.white.n_missing_levels = 0
+r1.q7.deberta.spread = 0.0923786    # as coded, own essays
+r1.q7.deberta.spread.lo = 0.0671772
+r1.q7.deberta.spread.hi = 0.165656
+r1.q7.deberta.spread_rw = 0.0940616
+r1.q7.deberta.spread_rw.lo = 0.0540546
+r1.q7.deberta.spread_rw.hi = 0.18373
+#   lowest three groups, reweighted: asian, ell, white; unweighted: ell, disability, black
+r1.q7.deberta.focal3_lowest_rw = 0    # 1 = ELL, disability, Black are the 3 lowest after reweighting
+r1.q7.deberta.p_focal3_lowest = 0.0035    # share of resamples, reweighted
+r1.q7.deberta.min_rw = 0.723241
+r1.q7.deberta.max_rw = 0.817302
+#
+# qwen9b: group | n | QWK (as coded) | QWK reweighted [95%] | score levels absent
+#   ell | 266 | 0.477 | 0.475 [0.277, 0.611] | 1
+r1.q7.qwen9b.ell.qwk = 0.476986
+r1.q7.qwen9b.ell.qwk_rw = 0.475396
+r1.q7.qwen9b.ell.qwk_rw.lo = 0.277443
+r1.q7.qwen9b.ell.qwk_rw.hi = 0.611481
+r1.q7.qwen9b.ell.n_missing_levels = 1
+#   not_ell | 1701 | 0.608 | 0.612 [0.582, 0.640] | 0
+r1.q7.qwen9b.not_ell.qwk = 0.608059
+r1.q7.qwen9b.not_ell.qwk_rw = 0.612209
+r1.q7.qwen9b.not_ell.qwk_rw.lo = 0.58159
+r1.q7.qwen9b.not_ell.qwk_rw.hi = 0.639982
+r1.q7.qwen9b.not_ell.n_missing_levels = 0
+#   female | 950 | 0.566 | 0.584 [0.540, 0.624] | 0
+r1.q7.qwen9b.female.qwk = 0.565751
+r1.q7.qwen9b.female.qwk_rw = 0.583574
+r1.q7.qwen9b.female.qwk_rw.lo = 0.539785
+r1.q7.qwen9b.female.qwk_rw.hi = 0.623678
+r1.q7.qwen9b.female.n_missing_levels = 0
+#   male | 1053 | 0.642 | 0.633 [0.598, 0.667] | 0
+r1.q7.qwen9b.male.qwk = 0.641543
+r1.q7.qwen9b.male.qwk_rw = 0.633481
+r1.q7.qwen9b.male.qwk_rw.lo = 0.598047
+r1.q7.qwen9b.male.qwk_rw.hi = 0.666557
+r1.q7.qwen9b.male.n_missing_levels = 0
+#   econ | 1052 | 0.551 | 0.548 [0.503, 0.592] | 0
+r1.q7.qwen9b.econ.qwk = 0.551183
+r1.q7.qwen9b.econ.qwk_rw = 0.548499
+r1.q7.qwen9b.econ.qwk_rw.lo = 0.502951
+r1.q7.qwen9b.econ.qwk_rw.hi = 0.591665
+r1.q7.qwen9b.econ.n_missing_levels = 0
+#   not_econ | 625 | 0.628 | 0.637 [0.586, 0.680] | 0
+r1.q7.qwen9b.not_econ.qwk = 0.628215
+r1.q7.qwen9b.not_econ.qwk_rw = 0.636648
+r1.q7.qwen9b.not_econ.qwk_rw.lo = 0.586187
+r1.q7.qwen9b.not_econ.qwk_rw.hi = 0.679831
+r1.q7.qwen9b.not_econ.n_missing_levels = 0
+#   disability | 244 | 0.477 | 0.493 [0.383, 0.599] | 1
+r1.q7.qwen9b.disability.qwk = 0.476889
+r1.q7.qwen9b.disability.qwk_rw = 0.492735
+r1.q7.qwen9b.disability.qwk_rw.lo = 0.383261
+r1.q7.qwen9b.disability.qwk_rw.hi = 0.598707
+r1.q7.qwen9b.disability.n_missing_levels = 1
+#   not_disability | 1433 | 0.585 | 0.596 [0.560, 0.629] | 0
+r1.q7.qwen9b.not_disability.qwk = 0.584948
+r1.q7.qwen9b.not_disability.qwk_rw = 0.596173
+r1.q7.qwen9b.not_disability.qwk_rw.lo = 0.559708
+r1.q7.qwen9b.not_disability.qwk_rw.hi = 0.628555
+r1.q7.qwen9b.not_disability.n_missing_levels = 0
+#   asian | 110 | 0.643 | 0.623 [0.514, 0.716] | 0
+r1.q7.qwen9b.asian.qwk = 0.642742
+r1.q7.qwen9b.asian.qwk_rw = 0.622516
+r1.q7.qwen9b.asian.qwk_rw.lo = 0.514043
+r1.q7.qwen9b.asian.qwk_rw.hi = 0.716475
+r1.q7.qwen9b.asian.n_missing_levels = 0
+#   black | 364 | 0.502 | 0.511 [0.416, 0.593] | 1
+r1.q7.qwen9b.black.qwk = 0.501566
+r1.q7.qwen9b.black.qwk_rw = 0.511062
+r1.q7.qwen9b.black.qwk_rw.lo = 0.415577
+r1.q7.qwen9b.black.qwk_rw.hi = 0.592879
+r1.q7.qwen9b.black.n_missing_levels = 1
+#   hispanic | 615 | 0.580 | 0.585 [0.534, 0.631] | 0
+r1.q7.qwen9b.hispanic.qwk = 0.580305
+r1.q7.qwen9b.hispanic.qwk_rw = 0.585234
+r1.q7.qwen9b.hispanic.qwk_rw.lo = 0.533627
+r1.q7.qwen9b.hispanic.qwk_rw.hi = 0.631394
+r1.q7.qwen9b.hispanic.n_missing_levels = 0
+#   two_or_more | 111 | 0.615 | 0.642 [0.525, 0.730] | 1
+r1.q7.qwen9b.two_or_more.qwk = 0.614884
+r1.q7.qwen9b.two_or_more.qwk_rw = 0.642098
+r1.q7.qwen9b.two_or_more.qwk_rw.lo = 0.525189
+r1.q7.qwen9b.two_or_more.qwk_rw.hi = 0.730126
+r1.q7.qwen9b.two_or_more.n_missing_levels = 1
+#   white | 790 | 0.643 | 0.633 [0.591, 0.672] | 0
+r1.q7.qwen9b.white.qwk = 0.643309
+r1.q7.qwen9b.white.qwk_rw = 0.633144
+r1.q7.qwen9b.white.qwk_rw.lo = 0.590966
+r1.q7.qwen9b.white.qwk_rw.hi = 0.672293
+r1.q7.qwen9b.white.n_missing_levels = 0
+r1.q7.qwen9b.spread = 0.16642    # as coded, own essays
+r1.q7.qwen9b.spread.lo = 0.151785
+r1.q7.qwen9b.spread.hi = 0.334268
+r1.q7.qwen9b.spread_rw = 0.166702
+r1.q7.qwen9b.spread_rw.lo = 0.13148
+r1.q7.qwen9b.spread_rw.hi = 0.387656
+#   lowest three groups, reweighted: ell, disability, black; unweighted: disability, ell, black
+r1.q7.qwen9b.focal3_lowest_rw = 1    # 1 = ELL, disability, Black are the 3 lowest after reweighting
+r1.q7.qwen9b.p_focal3_lowest = 0.511    # share of resamples, reweighted
+r1.q7.qwen9b.min_rw = 0.475396
+r1.q7.qwen9b.max_rw = 0.642098
+#
+# gemma: group | n | QWK (as coded) | QWK reweighted [95%] | score levels absent
+#   ell | 265 | 0.353 | 0.450 [0.296, 0.566] | 1
+r1.q7.gemma.ell.qwk = 0.353204
+r1.q7.gemma.ell.qwk_rw = 0.450185
+r1.q7.gemma.ell.qwk_rw.lo = 0.295534
+r1.q7.gemma.ell.qwk_rw.hi = 0.566231
+r1.q7.gemma.ell.n_missing_levels = 1
+#   not_ell | 1701 | 0.470 | 0.461 [0.429, 0.492] | 0
+r1.q7.gemma.not_ell.qwk = 0.469982
+r1.q7.gemma.not_ell.qwk_rw = 0.461018
+r1.q7.gemma.not_ell.qwk_rw.lo = 0.429101
+r1.q7.gemma.not_ell.qwk_rw.hi = 0.491537
+r1.q7.gemma.not_ell.n_missing_levels = 0
+#   female | 950 | 0.435 | 0.431 [0.388, 0.471] | 0
+r1.q7.gemma.female.qwk = 0.434677
+r1.q7.gemma.female.qwk_rw = 0.430801
+r1.q7.gemma.female.qwk_rw.lo = 0.387649
+r1.q7.gemma.female.qwk_rw.hi = 0.470585
+r1.q7.gemma.female.n_missing_levels = 0
+#   male | 1052 | 0.488 | 0.502 [0.463, 0.540] | 0
+r1.q7.gemma.male.qwk = 0.488143
+r1.q7.gemma.male.qwk_rw = 0.501595
+r1.q7.gemma.male.qwk_rw.lo = 0.462676
+r1.q7.gemma.male.qwk_rw.hi = 0.539912
+r1.q7.gemma.male.n_missing_levels = 0
+#   econ | 1052 | 0.420 | 0.430 [0.388, 0.478] | 0
+r1.q7.gemma.econ.qwk = 0.420002
+r1.q7.gemma.econ.qwk_rw = 0.429874
+r1.q7.gemma.econ.qwk_rw.lo = 0.387818
+r1.q7.gemma.econ.qwk_rw.hi = 0.478205
+r1.q7.gemma.econ.n_missing_levels = 0
+#   not_econ | 625 | 0.505 | 0.483 [0.431, 0.531] | 0
+r1.q7.gemma.not_econ.qwk = 0.50503
+r1.q7.gemma.not_econ.qwk_rw = 0.483081
+r1.q7.gemma.not_econ.qwk_rw.lo = 0.430501
+r1.q7.gemma.not_econ.qwk_rw.hi = 0.531189
+r1.q7.gemma.not_econ.n_missing_levels = 0
+#   disability | 244 | 0.338 | 0.459 [0.295, 0.585] | 1
+r1.q7.gemma.disability.qwk = 0.338079
+r1.q7.gemma.disability.qwk_rw = 0.459457
+r1.q7.gemma.disability.qwk_rw.lo = 0.295478
+r1.q7.gemma.disability.qwk_rw.hi = 0.585041
+r1.q7.gemma.disability.n_missing_levels = 1
+#   not_disability | 1433 | 0.459 | 0.460 [0.422, 0.493] | 0
+r1.q7.gemma.not_disability.qwk = 0.459469
+r1.q7.gemma.not_disability.qwk_rw = 0.45952
+r1.q7.gemma.not_disability.qwk_rw.lo = 0.421631
+r1.q7.gemma.not_disability.qwk_rw.hi = 0.492512
+r1.q7.gemma.not_disability.n_missing_levels = 0
+#   asian | 110 | 0.476 | 0.407 [0.293, 0.518] | 0
+r1.q7.gemma.asian.qwk = 0.47606
+r1.q7.gemma.asian.qwk_rw = 0.407166
+r1.q7.gemma.asian.qwk_rw.lo = 0.292882
+r1.q7.gemma.asian.qwk_rw.hi = 0.51832
+r1.q7.gemma.asian.n_missing_levels = 0
+#   black | 364 | 0.371 | 0.409 [0.326, 0.485] | 1
+r1.q7.gemma.black.qwk = 0.371421
+r1.q7.gemma.black.qwk_rw = 0.408524
+r1.q7.gemma.black.qwk_rw.lo = 0.326116
+r1.q7.gemma.black.qwk_rw.hi = 0.485457
+r1.q7.gemma.black.n_missing_levels = 1
+#   hispanic | 614 | 0.440 | 0.455 [0.401, 0.504] | 0
+r1.q7.gemma.hispanic.qwk = 0.439666
+r1.q7.gemma.hispanic.qwk_rw = 0.455273
+r1.q7.gemma.hispanic.qwk_rw.lo = 0.401093
+r1.q7.gemma.hispanic.qwk_rw.hi = 0.503869
+r1.q7.gemma.hispanic.n_missing_levels = 0
+#   two_or_more | 111 | 0.504 | 0.506 [0.355, 0.626] | 1
+r1.q7.gemma.two_or_more.qwk = 0.504489
+r1.q7.gemma.two_or_more.qwk_rw = 0.506379
+r1.q7.gemma.two_or_more.qwk_rw.lo = 0.355148
+r1.q7.gemma.two_or_more.qwk_rw.hi = 0.62564
+r1.q7.gemma.two_or_more.n_missing_levels = 1
+#   white | 790 | 0.496 | 0.470 [0.426, 0.511] | 0
+r1.q7.gemma.white.qwk = 0.495743
+r1.q7.gemma.white.qwk_rw = 0.469888
+r1.q7.gemma.white.qwk_rw.lo = 0.425778
+r1.q7.gemma.white.qwk_rw.hi = 0.511152
+r1.q7.gemma.white.n_missing_levels = 0
+r1.q7.gemma.spread = 0.166951    # as coded, own essays
+r1.q7.gemma.spread.lo = 0.139588
+r1.q7.gemma.spread.hi = 0.327446
+r1.q7.gemma.spread_rw = 0.0992133
+r1.q7.gemma.spread_rw.lo = 0.0947921
+r1.q7.gemma.spread_rw.hi = 0.302147
+#   lowest three groups, reweighted: asian, black, econ; unweighted: disability, ell, black
+r1.q7.gemma.focal3_lowest_rw = 0    # 1 = ELL, disability, Black are the 3 lowest after reweighting
+r1.q7.gemma.p_focal3_lowest = 0.029    # share of resamples, reweighted
+r1.q7.gemma.min_rw = 0.407166
+r1.q7.gemma.max_rw = 0.506379
+#
+# Scorer difference in spread (paired, common essays):
+r1.q7.spread_rw.diff.qwen9b_minus_deberta = 0.0726406
+r1.q7.spread_rw.diff.qwen9b_minus_deberta.lo = 0.000223816
+r1.q7.spread_rw.diff.qwen9b_minus_deberta.hi = 0.255403
+r1.q7.spread.diff.qwen9b_minus_deberta = 0.0740416
+r1.q7.spread.diff.qwen9b_minus_deberta.lo = 0.0345887
+r1.q7.spread.diff.qwen9b_minus_deberta.hi = 0.218556
+r1.q7.spread_rw.diff.gemma_minus_deberta = 0.00515164
+r1.q7.spread_rw.diff.gemma_minus_deberta.lo = -0.0343618
+r1.q7.spread_rw.diff.gemma_minus_deberta.hi = 0.18654
+r1.q7.spread.diff.gemma_minus_deberta = 0.0745729
+r1.q7.spread.diff.gemma_minus_deberta.lo = 0.0233676
+r1.q7.spread.diff.gemma_minus_deberta.hi = 0.219986
+#
+# Caveat: the max - min spread is biased upward in resamples (a max of noisy values); its interval describes
+# sampling variation of the statistic, not a test of zero spread.

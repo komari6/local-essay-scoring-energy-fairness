@@ -1,0 +1,154 @@
+# Q3: bootstrap 95% intervals for each scorer's test-set QWK and for paired QWK differences.
+# Source: 03_bootstrap_qwk.py; B = 2000, seed 42, percentile intervals.
+# As-coded baseline rows (point estimates reproduce the registered values):
+asis.test.deberta.qwk = 0.794944    # registry test.deberta.qwk = 0.794944
+asis.test.qwen9b.qwk = 0.609432    # registry test.qwen9b.qwk = 0.609432
+asis.test.gemma.qwk = 0.467245    # registry test.gemma.qwk = 0.467245
+asis.lc.n500.test_qwk = 0.75357    # registry lc.n500.test_qwk = 0.75357
+#
+# Design: iid (MAIN: the paper's design)
+r1.q3.deberta.qwk = 0.794944
+r1.q3.deberta.qwk.lo = 0.778372
+r1.q3.deberta.qwk.hi = 0.810389
+r1.q3.qwen9b.qwk = 0.609432
+r1.q3.qwen9b.qwk.lo = 0.581974
+r1.q3.qwen9b.qwk.hi = 0.635835
+r1.q3.gemma.qwk = 0.467245
+r1.q3.gemma.qwk.lo = 0.438139
+r1.q3.gemma.qwk.hi = 0.497097
+r1.q3.deberta_n500.qwk = 0.75357
+r1.q3.deberta_n500.qwk.lo = 0.734555
+r1.q3.deberta_n500.qwk.hi = 0.771785
+r1.q3.deberta_n500.p_below_070 = 0    # share of resamples with QWK < 0.70
+r1.q3.len_lin.qwk = 0.645473
+r1.q3.len_lin.qwk.lo = 0.618416
+r1.q3.len_lin.qwk.hi = 0.671457
+r1.q3.diff.deberta_minus_qwen9b = 0.185513    # n = 2003
+r1.q3.diff.deberta_minus_qwen9b.lo = 0.159997
+r1.q3.diff.deberta_minus_qwen9b.hi = 0.211699
+r1.q3.diff.deberta_minus_gemma = 0.327607    # n = 2002
+r1.q3.diff.deberta_minus_gemma.lo = 0.300366
+r1.q3.diff.deberta_minus_gemma.hi = 0.356319
+r1.q3.diff.qwen9b_minus_gemma = 0.14204    # n = 2002
+r1.q3.diff.qwen9b_minus_gemma.lo = 0.114323
+r1.q3.diff.qwen9b_minus_gemma.hi = 0.170239
+r1.q3.diff.deberta_n500_minus_qwen9b = 0.144138    # n = 2003
+r1.q3.diff.deberta_n500_minus_qwen9b.lo = 0.117394
+r1.q3.diff.deberta_n500_minus_qwen9b.hi = 0.170096
+r1.q3.diff.deberta_minus_deberta_n500 = 0.0413748    # n = 2003
+r1.q3.diff.deberta_minus_deberta_n500.lo = 0.0277558
+r1.q3.diff.deberta_minus_deberta_n500.hi = 0.055779
+r1.q3.diff.deberta_n500_minus_gemma = 0.286221    # n = 2002
+r1.q3.diff.deberta_n500_minus_gemma.lo = 0.254055
+r1.q3.diff.deberta_n500_minus_gemma.hi = 0.317931
+r1.q3.diff.len_lin_minus_qwen9b = 0.0360416    # n = 2003
+r1.q3.diff.len_lin_minus_qwen9b.lo = -0.000705411
+r1.q3.diff.len_lin_minus_qwen9b.hi = 0.0711011
+r1.q3.diff.len_lin_minus_gemma = 0.178054    # n = 2002
+r1.q3.diff.len_lin_minus_gemma.lo = 0.143592
+r1.q3.diff.len_lin_minus_gemma.hi = 0.215503
+r1.q3.diff.deberta_minus_len_lin = 0.149471    # n = 2003
+r1.q3.diff.deberta_minus_len_lin.lo = 0.123776
+r1.q3.diff.deberta_minus_len_lin.hi = 0.17704
+r1.q3.diff.deberta_n500_minus_len_lin = 0.108096    # n = 2003
+r1.q3.diff.deberta_n500_minus_len_lin.lo = 0.0781402
+r1.q3.diff.deberta_n500_minus_len_lin.hi = 0.136549
+#
+# Design: strat
+r1.q3.deberta.qwk.strat = 0.794944
+r1.q3.deberta.qwk.lo.strat = 0.77839
+r1.q3.deberta.qwk.hi.strat = 0.809949
+r1.q3.qwen9b.qwk.strat = 0.609432
+r1.q3.qwen9b.qwk.lo.strat = 0.582236
+r1.q3.qwen9b.qwk.hi.strat = 0.635619
+r1.q3.gemma.qwk.strat = 0.467245
+r1.q3.gemma.qwk.lo.strat = 0.437701
+r1.q3.gemma.qwk.hi.strat = 0.494803
+r1.q3.deberta_n500.qwk.strat = 0.75357
+r1.q3.deberta_n500.qwk.lo.strat = 0.734852
+r1.q3.deberta_n500.qwk.hi.strat = 0.771349
+r1.q3.deberta_n500.p_below_070.strat = 0    # share of resamples with QWK < 0.70
+r1.q3.len_lin.qwk.strat = 0.645473
+r1.q3.len_lin.qwk.lo.strat = 0.616507
+r1.q3.len_lin.qwk.hi.strat = 0.67106
+r1.q3.diff.deberta_minus_qwen9b.strat = 0.185513    # n = 2003
+r1.q3.diff.deberta_minus_qwen9b.lo.strat = 0.159793
+r1.q3.diff.deberta_minus_qwen9b.hi.strat = 0.211904
+r1.q3.diff.deberta_minus_gemma.strat = 0.327607    # n = 2002
+r1.q3.diff.deberta_minus_gemma.lo.strat = 0.300939
+r1.q3.diff.deberta_minus_gemma.hi.strat = 0.355459
+r1.q3.diff.qwen9b_minus_gemma.strat = 0.14204    # n = 2002
+r1.q3.diff.qwen9b_minus_gemma.lo.strat = 0.115932
+r1.q3.diff.qwen9b_minus_gemma.hi.strat = 0.169557
+r1.q3.diff.deberta_n500_minus_qwen9b.strat = 0.144138    # n = 2003
+r1.q3.diff.deberta_n500_minus_qwen9b.lo.strat = 0.116448
+r1.q3.diff.deberta_n500_minus_qwen9b.hi.strat = 0.170645
+r1.q3.diff.deberta_minus_deberta_n500.strat = 0.0413748    # n = 2003
+r1.q3.diff.deberta_minus_deberta_n500.lo.strat = 0.0269365
+r1.q3.diff.deberta_minus_deberta_n500.hi.strat = 0.0553112
+r1.q3.diff.deberta_n500_minus_gemma.strat = 0.286221    # n = 2002
+r1.q3.diff.deberta_n500_minus_gemma.lo.strat = 0.258855
+r1.q3.diff.deberta_n500_minus_gemma.hi.strat = 0.316789
+r1.q3.diff.len_lin_minus_qwen9b.strat = 0.0360416    # n = 2003
+r1.q3.diff.len_lin_minus_qwen9b.lo.strat = -0.00132518
+r1.q3.diff.len_lin_minus_qwen9b.hi.strat = 0.0706399
+r1.q3.diff.len_lin_minus_gemma.strat = 0.178054    # n = 2002
+r1.q3.diff.len_lin_minus_gemma.lo.strat = 0.141751
+r1.q3.diff.len_lin_minus_gemma.hi.strat = 0.215645
+r1.q3.diff.deberta_minus_len_lin.strat = 0.149471    # n = 2003
+r1.q3.diff.deberta_minus_len_lin.lo.strat = 0.123086
+r1.q3.diff.deberta_minus_len_lin.hi.strat = 0.177364
+r1.q3.diff.deberta_n500_minus_len_lin.strat = 0.108096    # n = 2003
+r1.q3.diff.deberta_n500_minus_len_lin.lo.strat = 0.0791825
+r1.q3.diff.deberta_n500_minus_len_lin.hi.strat = 0.137752
+#
+# Design: clust
+r1.q3.deberta.qwk.clust = 0.794944
+r1.q3.deberta.qwk.lo.clust = 0.772899
+r1.q3.deberta.qwk.hi.clust = 0.806216
+r1.q3.qwen9b.qwk.clust = 0.609432
+r1.q3.qwen9b.qwk.lo.clust = 0.556404
+r1.q3.qwen9b.qwk.hi.clust = 0.662541
+r1.q3.gemma.qwk.clust = 0.467245
+r1.q3.gemma.qwk.lo.clust = 0.410479
+r1.q3.gemma.qwk.hi.clust = 0.520299
+r1.q3.deberta_n500.qwk.clust = 0.75357
+r1.q3.deberta_n500.qwk.lo.clust = 0.706043
+r1.q3.deberta_n500.qwk.hi.clust = 0.773064
+r1.q3.deberta_n500.p_below_070.clust = 0.0185    # share of resamples with QWK < 0.70
+r1.q3.len_lin.qwk.clust = 0.645473
+r1.q3.len_lin.qwk.lo.clust = 0.596519
+r1.q3.len_lin.qwk.hi.clust = 0.670995
+r1.q3.diff.deberta_minus_qwen9b.clust = 0.185513    # n = 2003
+r1.q3.diff.deberta_minus_qwen9b.lo.clust = 0.125915
+r1.q3.diff.deberta_minus_qwen9b.hi.clust = 0.235828
+r1.q3.diff.deberta_minus_gemma.clust = 0.327607    # n = 2002
+r1.q3.diff.deberta_minus_gemma.lo.clust = 0.279661
+r1.q3.diff.deberta_minus_gemma.hi.clust = 0.375673
+r1.q3.diff.qwen9b_minus_gemma.clust = 0.14204    # n = 2002
+r1.q3.diff.qwen9b_minus_gemma.lo.clust = 0.11137
+r1.q3.diff.qwen9b_minus_gemma.hi.clust = 0.190678
+r1.q3.diff.deberta_n500_minus_qwen9b.clust = 0.144138    # n = 2003
+r1.q3.diff.deberta_n500_minus_qwen9b.lo.clust = 0.0757907
+r1.q3.diff.deberta_n500_minus_qwen9b.hi.clust = 0.192334
+r1.q3.diff.deberta_minus_deberta_n500.clust = 0.0413748    # n = 2003
+r1.q3.diff.deberta_minus_deberta_n500.lo.clust = 0.0285474
+r1.q3.diff.deberta_minus_deberta_n500.hi.clust = 0.0693695
+r1.q3.diff.deberta_n500_minus_gemma.clust = 0.286221    # n = 2002
+r1.q3.diff.deberta_n500_minus_gemma.lo.clust = 0.244048
+r1.q3.diff.deberta_n500_minus_gemma.hi.clust = 0.325627
+r1.q3.diff.len_lin_minus_qwen9b.clust = 0.0360416    # n = 2003
+r1.q3.diff.len_lin_minus_qwen9b.lo.clust = -0.0423492
+r1.q3.diff.len_lin_minus_qwen9b.hi.clust = 0.101658
+r1.q3.diff.len_lin_minus_gemma.clust = 0.178054    # n = 2002
+r1.q3.diff.len_lin_minus_gemma.lo.clust = 0.121891
+r1.q3.diff.len_lin_minus_gemma.hi.clust = 0.237124
+r1.q3.diff.deberta_minus_len_lin.clust = 0.149471    # n = 2003
+r1.q3.diff.deberta_minus_len_lin.lo.clust = 0.123682
+r1.q3.diff.deberta_minus_len_lin.hi.clust = 0.179886
+r1.q3.diff.deberta_n500_minus_len_lin.clust = 0.108096    # n = 2003
+r1.q3.diff.deberta_n500_minus_len_lin.lo.clust = 0.0770001
+r1.q3.diff.deberta_n500_minus_len_lin.hi.clust = 0.138415
+#
+# Reference handling (C7): QWK has no separate reference; every resample recomputes both scorers' QWK on
+# the same resampled essays. For the CSD bootstrap see 04_csd_contrasts.txt.

@@ -1,0 +1,26 @@
+# Q6: Spearman's rho with DeBERTa's predictions rounded to integer scores, next to the current values.
+# Source: 06_spearman_rounded.py; 2,002 common essays.
+# As-coded baseline rows (registry spearman.*):
+asis.spearman.deberta = 0.839038    # registry spearman.deberta = 0.839038
+asis.spearman.qwen9b = 0.627188    # registry spearman.qwen9b = 0.627188
+asis.spearman.gemma = 0.541281    # registry spearman.gemma = 0.541281
+#
+r1.q6.spearman.deberta_raw = 0.839038
+r1.q6.kendall.deberta_raw = 0.706254    # tau-b
+r1.q6.spearman.deberta_rounded = 0.804302
+r1.q6.kendall.deberta_rounded = 0.735353    # tau-b
+r1.q6.spearman.qwen9b = 0.627188
+r1.q6.kendall.qwen9b = 0.558595    # tau-b
+r1.q6.spearman.gemma = 0.541281
+r1.q6.kendall.gemma = 0.48506    # tau-b
+#
+# Paired bootstrap differences in Spearman rho (2,000 resamples, seed 42):
+r1.q6.diff.deberta_rounded_minus_qwen9b = 0.177114
+r1.q6.diff.deberta_rounded_minus_qwen9b.lo = 0.15105
+r1.q6.diff.deberta_rounded_minus_qwen9b.hi = 0.202215
+r1.q6.diff.deberta_rounded_minus_gemma = 0.26302
+r1.q6.diff.deberta_rounded_minus_gemma.lo = 0.233876
+r1.q6.diff.deberta_rounded_minus_gemma.hi = 0.292997
+r1.q6.diff.deberta_raw_minus_deberta_rounded = 0.0347365
+r1.q6.diff.deberta_raw_minus_deberta_rounded.lo = 0.0273156
+r1.q6.diff.deberta_raw_minus_deberta_rounded.hi = 0.0421492

@@ -1,0 +1,61 @@
+# Q2: can the zero-shot LLM scores be calibrated from saved predictions without leakage?  EXPLORATORY.
+# Source: 02_calibration.py. EXPLORATORY throughout.
+# As-coded baseline rows:
+asis.test.qwen9b.qwk = 0.609432    # registry test.qwen9b.qwk = 0.609432
+asis.test.gemma.qwk = 0.467245    # registry test.gemma.qwk = 0.467245
+#
+# D1: 200 random splits, 500 calibration / 1503 evaluation essays; mean [2.5%, 97.5% of splits]
+r1.q2.d1.qwen9b.raw.qwk.mean = 0.609574
+r1.q2.d1.qwen9b.raw.qwk.p2_5 = 0.594312
+r1.q2.d1.qwen9b.raw.qwk.p97_5 = 0.626828
+r1.q2.d1.qwen9b.lin.qwk.mean = 0.582017
+r1.q2.d1.qwen9b.lin.qwk.p2_5 = 0.563404
+r1.q2.d1.qwen9b.lin.qwk.p97_5 = 0.600808
+r1.q2.d1.qwen9b.lin_len.qwk.mean = 0.711625
+r1.q2.d1.qwen9b.lin_len.qwk.p2_5 = 0.689897
+r1.q2.d1.qwen9b.lin_len.qwk.p97_5 = 0.728929
+r1.q2.d1.qwen9b.map.qwk.mean = 0.588701
+r1.q2.d1.qwen9b.map.qwk.p2_5 = 0.567538
+r1.q2.d1.qwen9b.map.qwk.p97_5 = 0.612857
+r1.q2.d1.qwen9b.len.qwk.mean = 0.641554
+r1.q2.d1.qwen9b.len.qwk.p2_5 = 0.618166
+r1.q2.d1.qwen9b.len.qwk.p97_5 = 0.658041
+r1.q2.d1.qwen9b.lin_len_minus_len.mean = 0.0700713    # gain of LLM + length over length alone
+r1.q2.d1.gemma.raw.qwk.mean = 0.467115
+r1.q2.d1.gemma.raw.qwk.p2_5 = 0.451229
+r1.q2.d1.gemma.raw.qwk.p97_5 = 0.482332
+r1.q2.d1.gemma.lin.qwk.mean = 0.348248
+r1.q2.d1.gemma.lin.qwk.p2_5 = 0.332494
+r1.q2.d1.gemma.lin.qwk.p97_5 = 0.364416
+r1.q2.d1.gemma.lin_len.qwk.mean = 0.692266
+r1.q2.d1.gemma.lin_len.qwk.p2_5 = 0.675652
+r1.q2.d1.gemma.lin_len.qwk.p97_5 = 0.708023
+r1.q2.d1.gemma.map.qwk.mean = 0.354952
+r1.q2.d1.gemma.map.qwk.p2_5 = 0.333986
+r1.q2.d1.gemma.map.qwk.p97_5 = 0.397459
+r1.q2.d1.gemma.len.qwk.mean = 0.641346
+r1.q2.d1.gemma.len.qwk.p2_5 = 0.617914
+r1.q2.d1.gemma.len.qwk.p97_5 = 0.657803
+r1.q2.d1.gemma.lin_len_minus_len.mean = 0.0509194    # gain of LLM + length over length alone
+r1.q2.d1.deberta.qwk.mean = 0.794954
+r1.q2.d1.deberta.qwk.p2_5 = 0.786244
+r1.q2.d1.deberta.qwk.p97_5 = 0.803971
+r1.q2.d1.deberta_n500.qwk.mean = 0.753639
+r1.q2.d1.deberta_n500.qwk.p2_5 = 0.743845
+r1.q2.d1.deberta_n500.qwk.p97_5 = 0.764736
+#
+# D2: fitted on the 100 device-sample essays (run 1 GPU), weights = corpus share / sample share of the human score
+r1.q2.d2.qwen9b.raw.qwk = 0.609432
+r1.q2.d2.qwen9b.lin.qwk = 0.593135
+r1.q2.d2.qwen9b.lin_len.qwk = 0.727788
+r1.q2.d2.qwen9b.map.qwk = 0.58858
+r1.q2.d2.qwen9b.len.qwk = 0.6628
+r1.q2.d2.gemma.raw.qwk = 0.467245
+r1.q2.d2.gemma.lin.qwk = 0.444046
+r1.q2.d2.gemma.lin_len.qwk = 0.717925
+r1.q2.d2.gemma.map.qwk = 0.470603
+r1.q2.d2.gemma.len.qwk = 0.662626
+#
+# Note: OLS calibration pulls predictions toward the mean, which lowers QWK when the input has few levels (lin, map
+# below raw). Calibrators tuned for QWK (e.g. cut-points chosen to maximize QWK on the calibration essays) were not
+# tried; they could do better than lin/map, so 'calibration does not help' is not supported, only 'these did not'.

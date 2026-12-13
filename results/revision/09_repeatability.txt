@@ -1,0 +1,129 @@
+# Q9: repeatability figures recomputed over every configuration, the list of every run left out of any figure
+# Source: 09_repeatability.py; percent values unrounded.
+# Run 2 vs run 3 (same session), 100 |rep2/rep3 - 1| per configuration (registry.py:158-163 formula):
+r1.q9.total_23.qwen2b.gpu = 0.552512
+r1.q9.net_23.qwen2b.gpu = 3.12801
+r1.q9.total_23.qwen2b.cpu = 1.46085
+r1.q9.net_23.qwen2b.cpu = 32.2899
+r1.q9.total_23.qwen4b.gpu = 0.198031
+r1.q9.net_23.qwen4b.gpu = 1.54978
+r1.q9.total_23.qwen4b.cpu = 8.43951
+r1.q9.net_23.qwen4b.cpu = 57.494
+r1.q9.total_23.gemma.gpu = 10.5155
+r1.q9.net_23.gemma.gpu = 89.6782
+r1.q9.total_23.gemma.cpu = 1.53528
+r1.q9.net_23.gemma.cpu = 8.88676
+r1.q9.total_23.qwen9b.gpu = 0.361241
+r1.q9.net_23.qwen9b.gpu = 5.73308
+r1.q9.total_23.qwen9b.cpu = 0.327515
+r1.q9.net_23.qwen9b.cpu = 24.5667
+r1.q9.total_23.deberta.gpu.bs1 = 18.9961
+r1.q9.net_23.deberta.gpu.bs1 = 30.8097
+r1.q9.total_23.deberta.gpu.bs16 = 3.03112
+r1.q9.net_23.deberta.gpu.bs16 = 15.099
+r1.q9.total_23.deberta.cpu.bs1 = 6.47788
+r1.q9.net_23.deberta.cpu.bs1 = 18.4142
+r1.q9.total_23.deberta.cpu.bs16 = 3.10922
+r1.q9.net_23.deberta.cpu.bs16 = 6.5253
+asis.rep.total_23_maxdiff_pct = 8.43951    # as coded: LLMs only, Gemma GPU left out
+asis.rep.net_23_maxdiff_pct = 57.494    # as coded
+r1.q9.total_23.max.llm_all = 10.5155    # all 8 LLM configs
+r1.q9.total_23.max.all_bs1 = 18.9961    # 8 LLM + 2 DeBERTa batch-1 configs
+r1.q9.total_23.max.all = 18.9961    # all 12 configs incl. DeBERTa batch 16
+r1.q9.net_23.max.llm_all = 89.6782    # all 8 LLM configs, incl. Gemma GPU
+r1.q9.net_23.max.all_bs1 = 89.6782
+r1.q9.total_23.max.cpu_llm = 8.43951
+r1.q9.total_23.max.gpu_llm = 10.5155    # incl. Gemma GPU
+#
+# Later-session change of GPU total energy, 100 (1 - run r / run 1), each run separately:
+r1.q9.gpu_drop.qwen2b.run2 = 14.002
+r1.q9.gpu_drop.qwen2b.run3 = 13.5242
+r1.q9.gpu_drop.qwen2b.mean23 = 13.7631    # using the mean of runs 2 and 3
+r1.q9.gpu_drop.qwen4b.run2 = 16.5345
+r1.q9.gpu_drop.qwen4b.run3 = 16.6995
+r1.q9.gpu_drop.qwen4b.mean23 = 16.617    # using the mean of runs 2 and 3
+r1.q9.gpu_drop.gemma.run2 = 11.7504
+r1.q9.gpu_drop.gemma.run3 = 20.1474
+r1.q9.gpu_drop.gemma.mean23 = 15.9489    # using the mean of runs 2 and 3
+r1.q9.gpu_drop.qwen9b.run2 = 18.1266
+r1.q9.gpu_drop.qwen9b.run3 = 18.4213
+r1.q9.gpu_drop.qwen9b.mean23 = 18.2739    # using the mean of runs 2 and 3
+r1.q9.gpu_drop.deberta.run2 = -17.1279
+r1.q9.gpu_drop.deberta.run3 = 1.56997
+r1.q9.gpu_drop.deberta.mean23 = -7.77898    # using the mean of runs 2 and 3
+r1.q9.gpu_drop.llm.min = 11.7504    # all 8 LLM runs incl. Gemma run 2
+r1.q9.gpu_drop.llm.max = 20.1474
+r1.q9.gpu_drop.llm.mean23.min = 13.7631
+r1.q9.gpu_drop.llm.mean23.max = 18.2739
+asis.rep.gpu_total_drop_pct.min = 14.002    # as coded: per model the larger drop of runs 2-3, Gemma run 2 left out
+asis.rep.gpu_total_drop_pct.max = 20.1474
+#
+# Idle-window CPU package power (W) of every energy measurement used in the paper:
+#   run1.deberta.cpu.bs1                      12.19 W   (deberta-20261125-141412)
+#   run1.deberta.cpu.bs16                      9.99 W   (deberta-20261125-141412)
+#   run1.deberta.gpu.bs1                      15.96 W   (deberta-20261125-141412)
+#   run1.deberta.gpu.bs16                     22.04 W   (deberta-20261125-141412)
+#   run1.gemma.cpu.bs1                        11.14 W   (20261123-090731)
+#   run1.gemma.gpu.bs1                        20.06 W   (20261123-082102)
+#   run1.qwen2b.cpu.bs1                       10.13 W   (20261123-093914)
+#   run1.qwen2b.gpu.bs1                       11.15 W   (20261123-093914)
+#   run1.qwen4b.cpu.bs1                       12.65 W   (20261123-084852)
+#   run1.qwen4b.gpu.bs1                       14.75 W   (20261123-084852)
+#   run1.qwen9b.cpu.bs1                       10.50 W   (20261123-090731)
+#   run1.qwen9b.gpu.bs1                       18.04 W   (20261123-082102)
+#   run2.deberta.cpu.bs1                       9.02 W   (repeat2-deberta)
+#   run2.deberta.cpu.bs16                      7.83 W   (repeat2-deberta)
+#   run2.deberta.gpu.bs1                      10.91 W   (repeat2-deberta)
+#   run2.deberta.gpu.bs16                     10.21 W   (repeat2-deberta)
+#   run2.gemma.cpu.bs1                         7.92 W   (repeat2-llm)
+#   run2.gemma.gpu.bs1                        25.51 W   (repeat2-llm)
+#   run2.qwen2b.cpu.bs1                        8.20 W   (repeat2-llm)
+#   run2.qwen2b.gpu.bs1                        7.95 W   (repeat2-llm)
+#   run2.qwen4b.cpu.bs1                        8.33 W   (repeat2-llm)
+#   run2.qwen4b.gpu.bs1                        8.48 W   (repeat2-llm)
+#   run2.qwen9b.cpu.bs1                        7.97 W   (repeat2-llm)
+#   run2.qwen9b.gpu.bs1                        8.21 W   (repeat2-llm)
+#   run3.deberta.cpu.bs1                       7.88 W   (repeat3-deberta)
+#   run3.deberta.cpu.bs16                      7.81 W   (repeat3-deberta)
+#   run3.deberta.gpu.bs1                       8.21 W   (repeat3-deberta)
+#   run3.deberta.gpu.bs16                      8.03 W   (repeat3-deberta)
+#   run3.gemma.cpu.bs1                         8.94 W   (repeat3-llm)
+#   run3.gemma.gpu.bs1                         8.11 W   (repeat3-llm)
+#   run3.qwen2b.cpu.bs1                        7.72 W   (repeat3-llm)
+#   run3.qwen2b.gpu.bs1                        8.15 W   (repeat3-llm)
+#   run3.qwen4b.cpu.bs1                        7.86 W   (repeat3-llm)
+#   run3.qwen4b.gpu.bs1                        7.98 W   (repeat3-llm)
+#   run3.qwen9b.cpu.bs1                        8.07 W   (repeat3-llm)
+#   run3.qwen9b.gpu.bs1                        8.87 W   (repeat3-llm)
+#   train.deberta-20261125-141412             12.30 W   (deberta-20261125-141412)
+#   train.deberta-lc-n500                     14.47 W   (deberta-lc-n500)
+#   train.deberta-lc-n1000                    11.56 W   (deberta-lc-n1000)
+#   train.deberta-lc-n2000                    10.40 W   (deberta-lc-n2000)
+#   train.deberta-lc-n5000                    13.18 W   (deberta-lc-n5000)
+#   train.deberta-lc-n10000                   23.77 W   (deberta-lc-n10000)
+#   test.gemma.gpu                             9.28 W   (20261125-193618)
+r1.q9.idle_cpu_w.n_runs = 43    # batch-1 and batch-16 inference runs, 6 training runs, Gemma test run
+r1.q9.idle_cpu_w.median = 9.27976
+r1.q9.idle_cpu_w.max_others = 23.7711    # every run except repeat 2 of Gemma GPU, incl. run 1 and training
+r1.q9.idle_cpu_w.gemma_gpu_run2 = 25.5064
+r1.q9.idle_cpu_w.n_above_15 = 6    # runs a rule 'idle CPU > 15 W' would exclude: run1.deberta.gpu.bs1, run1.deberta.gpu.bs16, run1.gemma.gpu.bs1, run1.qwen9b.gpu.bs1, run2.gemma.gpu.bs1, train.deberta-lc-n10000
+r1.q9.idle_cpu_w.n_above_20 = 4    # runs a rule 'idle CPU > 20 W' would exclude: run1.deberta.gpu.bs16, run1.gemma.gpu.bs1, run2.gemma.gpu.bs1, train.deberta-lc-n10000
+#
+# Every run or value left out of any figure, with the stated reason:
+#   20261123-083251_INVALID_cpu-used-gpu: This run is INVALID: the CUDA engine ran prompt processing on the GPU despite --gpu off (1.3 GB VRAM in use). Kept only for the methods note. Rerun with the CPU-only engine.
+#   deberta-20261123-151107_CONTAMINATED_vram-spill: Run of 2 epochs. Epoch 1 clean (0.47 s/step); after validation at batch 32 VRAM hit 6.02 GB and epoch 2 ran 5-15x slower (shared-memory spill), so training energy (718.6 Wh total) is inflated. GPU bs=16 inference also contaminated (old model + optimizer still in VRAM). Quality numbers are valid: best val QWK 0.803 (epoch 1), held-out test QWK 0.798 (n=2003), pilot-100 QWK 0.843. Superseded by the 1-epoch re-run.
+#   deberta-20261123-223311: 1-epoch training run (micro-batch 4); README in data_repository/results_excluded says
+#     step time 3x the clean epoch and peak memory at 6 GB, i.e. shared-memory spill; energy inflated (180.6 Wh).
+#   deberta-20261123-145822: holds only split id files (no train.json, no predictions); no README; not used anywhere.
+#   repeat 2, Gemma GPU (DISTURBED, registry.py:97-99): idle CPU 25.5 W. Left out of: every net range and net
+#     payback/ratio range (registry.py:146,185); rep.total_23_maxdiff_pct AND rep.net_23_maxdiff_pct (the whole config,
+#     total included, registry.py:159,162); rep.gpu_total_drop_pct (run 2 total, registry.py:164); rep.cpu_gpu_net_ratio
+#     (registry.py:197); rep.idle_w and rep.idle_cpu_w.others_max (registry.py:167-169). Table IV note a states only
+#     the net exclusion.
+#   DeBERTa: not part of rep.total_23_maxdiff_pct, rep.net_23_maxdiff_pct, rep.gpu_total_drop_pct (LLMS only).
+#   DeBERTa batch 16: not in any repeat range (batch-1 only, registry.py:125).
+#   Test set: Gemma's one unscored essay (context overflow) left out of its statistics; Qwen3.5-9B test-run
+#     summary.json absent, so its test-set total energy is not available (net from the log line only).
+#   Invalid CPU run (20261123-083251) is used only for invalid.qwen9b.* (the 3.3x note in Section III-D).
+#
+r1.q9.smd.deberta.ell = 0.101604    # registry fair.deberta.ell_status.yes.smd; prints as 0.102

@@ -1,0 +1,84 @@
+# Q1: essay-length baseline on the 2,003-essay held-out test set.
+# Source: 01_length_baseline.py; values unrounded (6 significant digits).
+# As-coded baseline rows (reproduce registered values):
+asis.data.mean_words = 362.897    # registry data.mean_words = 362.897
+asis.test.deberta.qwk = 0.794944    # registry test.deberta.qwk = 0.794944
+asis.split.train = 21625    # registry split.train = 21625
+#
+# Length-only scorers on the 2,003 test essays (fitted on the training split only):
+# lin: score = 1.1405 + 0.004958 x words  (fitted on n = 21625)
+r1.q1.len.lin.qwk = 0.645473
+r1.q1.len.lin.exact = 0.542187
+r1.q1.len.lin.adjacent = 0.957064    # within one point
+r1.q1.len.lin.spearman_cont = 0.732913    # continuous prediction
+r1.q1.len.lin.spearman_rounded = 0.676286    # rounded 1-6 score
+r1.q1.len.lin.smd = -0.0322869    # rounded score, as registry.py:311
+r1.q1.len.lin_prompt.qwk = 0.658335
+r1.q1.len.lin_prompt.exact = 0.546181
+r1.q1.len.lin_prompt.adjacent = 0.96006    # within one point
+r1.q1.len.lin_prompt.spearman_cont = 0.738811    # continuous prediction
+r1.q1.len.lin_prompt.spearman_rounded = 0.686217    # rounded 1-6 score
+r1.q1.len.lin_prompt.smd = -0.0351783    # rounded score, as registry.py:311
+# ord: beta per SD of words = 2.1488; cut-points [-3.846, -1.322, 1.304, 4.414, 7.715]
+r1.q1.len.ord.qwk = 0.65447
+r1.q1.len.ord.exact = 0.551173
+r1.q1.len.ord.adjacent = 0.957064    # within one point
+r1.q1.len.ord.spearman_cont = 0.732913    # continuous prediction
+r1.q1.len.ord.spearman_rounded = 0.680649    # rounded 1-6 score
+r1.q1.len.ord.smd = 0.018312    # rounded score, as registry.py:311
+# lin.n500: score = 0.9326 + 0.005310 x words  (fitted on n = 500)
+r1.q1.len.lin.n500.qwk = 0.653188
+r1.q1.len.lin.n500.exact = 0.529705
+r1.q1.len.lin.n500.adjacent = 0.959561    # within one point
+r1.q1.len.lin.n500.spearman_cont = 0.732913    # continuous prediction
+r1.q1.len.lin.n500.spearman_rounded = 0.683925    # rounded 1-6 score
+r1.q1.len.lin.n500.smd = -0.0968608    # rounded score, as registry.py:311
+r1.q1.len.lin_prompt.n500.qwk = 0.608276
+r1.q1.len.lin_prompt.n500.exact = 0.490265
+r1.q1.len.lin_prompt.n500.adjacent = 0.919621    # within one point
+r1.q1.len.lin_prompt.n500.spearman_cont = 0.687008    # continuous prediction
+r1.q1.len.lin_prompt.n500.spearman_rounded = 0.63459    # rounded 1-6 score
+r1.q1.len.lin_prompt.n500.smd = -0.172036    # rounded score, as registry.py:311
+# ord.n500: beta per SD of words = 1.8368; cut-points [-2.696, -1.056, 1.24, 3.633, 6.679]
+r1.q1.len.ord.n500.qwk = 0.663719
+r1.q1.len.ord.n500.exact = 0.504244
+r1.q1.len.ord.n500.adjacent = 0.952072    # within one point
+r1.q1.len.ord.n500.spearman_cont = 0.732913    # continuous prediction
+r1.q1.len.ord.n500.spearman_rounded = 0.680087    # rounded 1-6 score
+r1.q1.len.ord.n500.smd = -0.0361421    # rounded score, as registry.py:311
+#
+# Reference on the same essays (registered values): DeBERTa 0.795, Qwen3.5-9B 0.609, Gemma-4-E4B 0.467 (n = 2,002).
+r1.q1.words.test.mean = 360.565
+r1.q1.words.train.mean = 362.805
+#
+# EXPLORATORY: per-prompt QWK (test set) of the length baselines and the three scorers
+#                           prompt   n  len_lin  len_lin_prompt  deberta  qwen9b  gemma
+#    "A Cowboy Who Rode the Waves" 177    0.438           0.372    0.667   0.531  0.335
+#                  Car-free cities 159    0.536           0.538    0.750   0.584  0.411
+# Does the electoral college work? 167    0.577           0.607    0.782   0.734  0.516
+#                  Driverless cars 499    0.675           0.673    0.776   0.498  0.387
+#                  Exploring Venus 362    0.633           0.644    0.810   0.536  0.450
+#      Facial action coding system 395    0.681           0.702    0.810   0.665  0.561
+#                 The Face on Mars 244    0.616           0.618    0.769   0.630  0.477
+explor.q1.prompt.a_cowboy_who_rode_the_waves.len_lin.qwk = 0.437804
+explor.q1.prompt.a_cowboy_who_rode_the_waves.len_lin_prompt.qwk = 0.371973
+explor.q1.prompt.car_free_cities.len_lin.qwk = 0.536287
+explor.q1.prompt.car_free_cities.len_lin_prompt.qwk = 0.538304
+explor.q1.prompt.does_the_electoral_college_work.len_lin.qwk = 0.576916
+explor.q1.prompt.does_the_electoral_college_work.len_lin_prompt.qwk = 0.606522
+explor.q1.prompt.driverless_cars.len_lin.qwk = 0.674973
+explor.q1.prompt.driverless_cars.len_lin_prompt.qwk = 0.672725
+explor.q1.prompt.exploring_venus.len_lin.qwk = 0.632764
+explor.q1.prompt.exploring_venus.len_lin_prompt.qwk = 0.644187
+explor.q1.prompt.facial_action_coding_system.len_lin.qwk = 0.681486
+explor.q1.prompt.facial_action_coding_system.len_lin_prompt.qwk = 0.702176
+explor.q1.prompt.the_face_on_mars.len_lin.qwk = 0.616069
+explor.q1.prompt.the_face_on_mars.len_lin_prompt.qwk = 0.617547
+r1.q1.prompts_len_lin_prompt_above_qwen9b = 3    # EXPLORATORY: number of the 7 prompts where length-by-prompt beats Qwen3.5-9B
+#
+# EXPLORATORY: partial rank correlation (Spearman, on ranks, residualized on rank of words) on the 2,002 common essays
+r1.q1.partial.deberta = 0.537281    # rounded score; EXPLORATORY
+r1.q1.partial.qwen9b = 0.419879    # rounded score; EXPLORATORY
+r1.q1.partial.gemma = 0.35314    # rounded score; EXPLORATORY
+r1.q1.partial.deberta_raw = 0.608507    # unrounded; EXPLORATORY
+r1.q1.spearman.words_human = 0.7328    # common essays

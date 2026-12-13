@@ -1,0 +1,724 @@
+# Q4: all paired conditional-score-difference (CSD) contrasts between scorers, per group, with multiplicity
+# Source: 04_csd_contrasts.py; B = 2000, seed 42.
+# As-coded baseline rows: paper/registry.py review_checks() rerun; must equal the registered values.
+asis.csddiff.qwen9b_minus_deberta.ell = -0.142191    # registry csddiff.qwen9b_minus_deberta.ell = -0.142191
+asis.csddiff.qwen9b_minus_deberta.ell.lo = -0.225602    # registry csddiff.qwen9b_minus_deberta.ell.lo = -0.225602
+asis.csddiff.qwen9b_minus_deberta.ell.hi = -0.0617999    # registry csddiff.qwen9b_minus_deberta.ell.hi = -0.0617999
+asis.csddiff.gemma_minus_deberta.ell = -0.0344078    # registry csddiff.gemma_minus_deberta.ell = -0.0344078
+asis.csddiff.gemma_minus_deberta.ell.lo = -0.105087    # registry csddiff.gemma_minus_deberta.ell.lo = -0.105087
+asis.csddiff.gemma_minus_deberta.ell.hi = 0.0376599    # registry csddiff.gemma_minus_deberta.ell.hi = 0.0376599
+asis.csddiff.qwen9b_minus_deberta.black = 0.0719584    # registry csddiff.qwen9b_minus_deberta.black = 0.0719584
+asis.csddiff.qwen9b_minus_deberta.black.lo = 0.00761337    # registry csddiff.qwen9b_minus_deberta.black.lo = 0.00761337
+asis.csddiff.qwen9b_minus_deberta.black.hi = 0.140497    # registry csddiff.qwen9b_minus_deberta.black.hi = 0.140497
+asis.csddiff.gemma_minus_deberta.black = 0.0357516    # registry csddiff.gemma_minus_deberta.black = 0.0357516
+asis.csddiff.gemma_minus_deberta.black.lo = -0.0278285    # registry csddiff.gemma_minus_deberta.black.lo = -0.0278285
+asis.csddiff.gemma_minus_deberta.black.hi = 0.0984108    # registry csddiff.gemma_minus_deberta.black.hi = 0.0984108
+asis.csddiff.qwen9b_minus_deberta.disability = -0.0585068    # registry csddiff.qwen9b_minus_deberta.disability = -0.0585068
+asis.csddiff.qwen9b_minus_deberta.disability.lo = -0.136039    # registry csddiff.qwen9b_minus_deberta.disability.lo = -0.136039
+asis.csddiff.qwen9b_minus_deberta.disability.hi = 0.02242    # registry csddiff.qwen9b_minus_deberta.disability.hi = 0.02242
+asis.csddiff.gemma_minus_deberta.disability = 0.000530436    # registry csddiff.gemma_minus_deberta.disability = 0.000530436
+asis.csddiff.gemma_minus_deberta.disability.lo = -0.0746493    # registry csddiff.gemma_minus_deberta.disability.lo = -0.0746493
+asis.csddiff.gemma_minus_deberta.disability.hi = 0.0748584    # registry csddiff.gemma_minus_deberta.disability.hi = 0.0748584
+r1.q4.n_contrasts = 39    # 13 groups x 3 scorer pairs
+r1.q4.n_contrasts_vs_deberta = 26    # 13 groups x 2 pairs against the fine-tuned model
+#
+# Paired CSD contrasts (a - b), all 39; main family = the 26 against DeBERTa
+# pair | group | n | est [95% percentile] | p raw | Holm p (26) | band (26) | Holm p (39) | band (39)
+# qwen9b_minus_deberta | ell | 265 | -0.142 [-0.228, -0.062] | 0.0020 | 0.0520 | [-0.270, -0.014] | 0.0780 | [-0.275, -0.009]
+# qwen9b_minus_deberta | not_ell | 1701 | +0.021 [+0.007, +0.036] | 0.0020 | 0.0520 | [-0.001, +0.043] | 0.0780 | [-0.002, +0.044]
+# qwen9b_minus_deberta | female | 950 | -0.036 [-0.069, +0.001] | 0.0610 | 1.0000 | [-0.090, +0.018] | 1.0000 | [-0.092, +0.020]
+# qwen9b_minus_deberta | male | 1052 | +0.033 [-0.001, +0.063] | 0.0610 | 1.0000 | [-0.016, +0.082] | 1.0000 | [-0.018, +0.083]
+# qwen9b_minus_deberta | econ | 1052 | -0.024 [-0.055, +0.007] | 0.1159 | 1.0000 | [-0.072, +0.024] | 1.0000 | [-0.074, +0.026]
+# qwen9b_minus_deberta | not_econ | 625 | +0.028 [-0.025, +0.081] | 0.2909 | 1.0000 | [-0.053, +0.108] | 1.0000 | [-0.055, +0.111]
+# qwen9b_minus_deberta | disability | 244 | -0.059 [-0.139, +0.018] | 0.1509 | 1.0000 | [-0.181, +0.064] | 1.0000 | [-0.185, +0.068]
+# qwen9b_minus_deberta | not_disability | 1433 | +0.005 [-0.016, +0.025] | 0.6267 | 1.0000 | [-0.026, +0.036] | 1.0000 | [-0.028, +0.037]
+# qwen9b_minus_deberta | asian | 110 | -0.050 [-0.206, +0.098] | 0.5097 | 1.0000 | [-0.284, +0.184] | 1.0000 | [-0.292, +0.192]
+# qwen9b_minus_deberta | black | 364 | +0.072 [+0.005, +0.138] | 0.0440 | 0.9675 | [-0.031, +0.175] | 1.0000 | [-0.035, +0.179]
+# qwen9b_minus_deberta | hispanic | 614 | -0.063 [-0.111, -0.014] | 0.0080 | 0.1919 | [-0.138, +0.012] | 0.2879 | [-0.140, +0.014]
+# qwen9b_minus_deberta | two_or_more | 111 | -0.120 [-0.266, +0.023] | 0.1069 | 1.0000 | [-0.347, +0.107] | 1.0000 | [-0.355, +0.115]
+# qwen9b_minus_deberta | white | 790 | +0.037 [-0.002, +0.079] | 0.0710 | 1.0000 | [-0.026, +0.101] | 1.0000 | [-0.028, +0.103]
+# gemma_minus_deberta | ell | 265 | -0.034 [-0.108, +0.037] | 0.3658 | 1.0000 | [-0.147, +0.079] | 1.0000 | [-0.152, +0.083]
+# gemma_minus_deberta | not_ell | 1701 | +0.010 [-0.002, +0.023] | 0.1279 | 1.0000 | [-0.010, +0.030] | 1.0000 | [-0.011, +0.031]
+# gemma_minus_deberta | female | 950 | -0.035 [-0.068, +0.000] | 0.0530 | 1.0000 | [-0.088, +0.017] | 1.0000 | [-0.089, +0.019]
+# gemma_minus_deberta | male | 1052 | +0.032 [-0.000, +0.063] | 0.0530 | 1.0000 | [-0.016, +0.079] | 1.0000 | [-0.017, +0.081]
+# gemma_minus_deberta | econ | 1052 | -0.008 [-0.038, +0.022] | 0.6147 | 1.0000 | [-0.055, +0.038] | 1.0000 | [-0.057, +0.040]
+# gemma_minus_deberta | not_econ | 625 | -0.006 [-0.057, +0.043] | 0.7706 | 1.0000 | [-0.082, +0.069] | 1.0000 | [-0.084, +0.072]
+# gemma_minus_deberta | disability | 244 | +0.001 [-0.073, +0.073] | 0.9865 | 1.0000 | [-0.113, +0.114] | 1.0000 | [-0.117, +0.118]
+# gemma_minus_deberta | not_disability | 1433 | -0.009 [-0.029, +0.012] | 0.3978 | 1.0000 | [-0.041, +0.023] | 1.0000 | [-0.042, +0.024]
+# gemma_minus_deberta | asian | 110 | +0.005 [-0.133, +0.151] | 0.9615 | 1.0000 | [-0.214, +0.225] | 1.0000 | [-0.222, +0.233]
+# gemma_minus_deberta | black | 364 | +0.036 [-0.030, +0.098] | 0.2779 | 1.0000 | [-0.065, +0.136] | 1.0000 | [-0.068, +0.140]
+# gemma_minus_deberta | hispanic | 614 | -0.019 [-0.066, +0.027] | 0.4358 | 1.0000 | [-0.092, +0.054] | 1.0000 | [-0.094, +0.057]
+# gemma_minus_deberta | two_or_more | 111 | -0.148 [-0.288, -0.014] | 0.0300 | 0.6897 | [-0.365, +0.070] | 1.0000 | [-0.373, +0.078]
+# gemma_minus_deberta | white | 790 | +0.017 [-0.020, +0.061] | 0.3888 | 1.0000 | [-0.045, +0.080] | 1.0000 | [-0.047, +0.082]
+# qwen9b_minus_gemma | ell | 265 | -0.108 [-0.169, -0.047] | 0.0020 | - | - | 0.0780 | [-0.206, -0.010]
+# qwen9b_minus_gemma | not_ell | 1701 | +0.011 [+0.001, +0.022] | 0.0370 | - | - | 1.0000 | [-0.006, +0.028]
+# qwen9b_minus_gemma | female | 950 | -0.001 [-0.030, +0.029] | 0.9835 | - | - | 1.0000 | [-0.050, +0.048]
+# qwen9b_minus_gemma | male | 1052 | +0.001 [-0.026, +0.026] | 0.9835 | - | - | 1.0000 | [-0.043, +0.045]
+# qwen9b_minus_gemma | econ | 1052 | -0.015 [-0.043, +0.011] | 0.2329 | - | - | 1.0000 | [-0.059, +0.028]
+# qwen9b_minus_gemma | not_econ | 625 | +0.034 [-0.010, +0.078] | 0.1129 | - | - | 1.0000 | [-0.035, +0.103]
+# qwen9b_minus_gemma | disability | 244 | -0.059 [-0.116, -0.002] | 0.0440 | - | - | 1.0000 | [-0.152, +0.033]
+# qwen9b_minus_gemma | not_disability | 1433 | +0.014 [-0.006, +0.032] | 0.1819 | - | - | 1.0000 | [-0.017, +0.045]
+# qwen9b_minus_gemma | asian | 110 | -0.055 [-0.171, +0.062] | 0.3428 | - | - | 1.0000 | [-0.242, +0.132]
+# qwen9b_minus_gemma | black | 364 | +0.036 [-0.025, +0.096] | 0.2449 | - | - | 1.0000 | [-0.061, +0.133]
+# qwen9b_minus_gemma | hispanic | 614 | -0.044 [-0.084, -0.000] | 0.0490 | - | - | 1.0000 | [-0.112, +0.023]
+# qwen9b_minus_gemma | two_or_more | 111 | +0.028 [-0.078, +0.130] | 0.5947 | - | - | 1.0000 | [-0.137, +0.193]
+# qwen9b_minus_gemma | white | 790 | +0.020 [-0.015, +0.056] | 0.2879 | - | - | 1.0000 | [-0.038, +0.077]
+r1.q4.qwen9b_minus_deberta.ell = -0.142191
+r1.q4.qwen9b_minus_deberta.ell.lo = -0.228496
+r1.q4.qwen9b_minus_deberta.ell.hi = -0.0617578
+r1.q4.qwen9b_minus_deberta.ell.p = 0.001999
+r1.q4.qwen9b_minus_deberta.ell.p_holm26 = 0.051974
+r1.q4.qwen9b_minus_deberta.ell.band26.lo = -0.270468
+r1.q4.qwen9b_minus_deberta.ell.band26.hi = -0.0139135
+r1.q4.qwen9b_minus_deberta.ell.p_holm39 = 0.077961
+r1.q4.qwen9b_minus_deberta.not_ell = 0.0212226
+r1.q4.qwen9b_minus_deberta.not_ell.lo = 0.00736393
+r1.q4.qwen9b_minus_deberta.not_ell.hi = 0.0361271
+r1.q4.qwen9b_minus_deberta.not_ell.p = 0.001999
+r1.q4.qwen9b_minus_deberta.not_ell.p_holm26 = 0.051974
+r1.q4.qwen9b_minus_deberta.not_ell.band26.lo = -0.000795386
+r1.q4.qwen9b_minus_deberta.not_ell.band26.hi = 0.0432407
+r1.q4.qwen9b_minus_deberta.not_ell.p_holm39 = 0.077961
+r1.q4.qwen9b_minus_deberta.female = -0.0360748
+r1.q4.qwen9b_minus_deberta.female.lo = -0.0693366
+r1.q4.qwen9b_minus_deberta.female.hi = 0.00133711
+r1.q4.qwen9b_minus_deberta.female.p = 0.0609695
+r1.q4.qwen9b_minus_deberta.female.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.female.band26.lo = -0.0903944
+r1.q4.qwen9b_minus_deberta.female.band26.hi = 0.0182448
+r1.q4.qwen9b_minus_deberta.female.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.male = 0.0325771
+r1.q4.qwen9b_minus_deberta.male.lo = -0.00120383
+r1.q4.qwen9b_minus_deberta.male.hi = 0.063089
+r1.q4.qwen9b_minus_deberta.male.p = 0.0609695
+r1.q4.qwen9b_minus_deberta.male.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.male.band26.lo = -0.0164586
+r1.q4.qwen9b_minus_deberta.male.band26.hi = 0.0816127
+r1.q4.qwen9b_minus_deberta.male.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.econ = -0.0238608
+r1.q4.qwen9b_minus_deberta.econ.lo = -0.0553224
+r1.q4.qwen9b_minus_deberta.econ.hi = 0.0070958
+r1.q4.qwen9b_minus_deberta.econ.p = 0.115942
+r1.q4.qwen9b_minus_deberta.econ.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.econ.band26.lo = -0.0721841
+r1.q4.qwen9b_minus_deberta.econ.band26.hi = 0.0244625
+r1.q4.qwen9b_minus_deberta.econ.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.not_econ = 0.0278468
+r1.q4.qwen9b_minus_deberta.not_econ.lo = -0.0247932
+r1.q4.qwen9b_minus_deberta.not_econ.hi = 0.0806652
+r1.q4.qwen9b_minus_deberta.not_econ.p = 0.290855
+r1.q4.qwen9b_minus_deberta.not_econ.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.not_econ.band26.lo = -0.0525481
+r1.q4.qwen9b_minus_deberta.not_econ.band26.hi = 0.108242
+r1.q4.qwen9b_minus_deberta.not_econ.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.disability = -0.0585068
+r1.q4.qwen9b_minus_deberta.disability.lo = -0.138504
+r1.q4.qwen9b_minus_deberta.disability.hi = 0.0183788
+r1.q4.qwen9b_minus_deberta.disability.p = 0.150925
+r1.q4.qwen9b_minus_deberta.disability.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.disability.band26.lo = -0.180962
+r1.q4.qwen9b_minus_deberta.disability.band26.hi = 0.063948
+r1.q4.qwen9b_minus_deberta.disability.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.not_disability = 0.00459057
+r1.q4.qwen9b_minus_deberta.not_disability.lo = -0.0160647
+r1.q4.qwen9b_minus_deberta.not_disability.hi = 0.0246611
+r1.q4.qwen9b_minus_deberta.not_disability.p = 0.626687
+r1.q4.qwen9b_minus_deberta.not_disability.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.not_disability.band26.lo = -0.0264137
+r1.q4.qwen9b_minus_deberta.not_disability.band26.hi = 0.0355949
+r1.q4.qwen9b_minus_deberta.not_disability.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.asian = -0.0500705
+r1.q4.qwen9b_minus_deberta.asian.lo = -0.205514
+r1.q4.qwen9b_minus_deberta.asian.hi = 0.0979452
+r1.q4.qwen9b_minus_deberta.asian.p = 0.509745
+r1.q4.qwen9b_minus_deberta.asian.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.asian.band26.lo = -0.283745
+r1.q4.qwen9b_minus_deberta.asian.band26.hi = 0.183604
+r1.q4.qwen9b_minus_deberta.asian.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.black = 0.0719584
+r1.q4.qwen9b_minus_deberta.black.lo = 0.00497858
+r1.q4.qwen9b_minus_deberta.black.hi = 0.138405
+r1.q4.qwen9b_minus_deberta.black.p = 0.043978
+r1.q4.qwen9b_minus_deberta.black.p_holm26 = 0.967516
+r1.q4.qwen9b_minus_deberta.black.band26.lo = -0.0314041
+r1.q4.qwen9b_minus_deberta.black.band26.hi = 0.175321
+r1.q4.qwen9b_minus_deberta.black.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.hispanic = -0.0630709
+r1.q4.qwen9b_minus_deberta.hispanic.lo = -0.110544
+r1.q4.qwen9b_minus_deberta.hispanic.hi = -0.0141231
+r1.q4.qwen9b_minus_deberta.hispanic.p = 0.007996
+r1.q4.qwen9b_minus_deberta.hispanic.p_holm26 = 0.191904
+r1.q4.qwen9b_minus_deberta.hispanic.band26.lo = -0.13782
+r1.q4.qwen9b_minus_deberta.hispanic.band26.hi = 0.0116788
+r1.q4.qwen9b_minus_deberta.hispanic.p_holm39 = 0.287856
+r1.q4.qwen9b_minus_deberta.two_or_more = -0.119929
+r1.q4.qwen9b_minus_deberta.two_or_more.lo = -0.265735
+r1.q4.qwen9b_minus_deberta.two_or_more.hi = 0.022857
+r1.q4.qwen9b_minus_deberta.two_or_more.p = 0.106947
+r1.q4.qwen9b_minus_deberta.two_or_more.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.two_or_more.band26.lo = -0.347101
+r1.q4.qwen9b_minus_deberta.two_or_more.band26.hi = 0.107243
+r1.q4.qwen9b_minus_deberta.two_or_more.p_holm39 = 1
+r1.q4.qwen9b_minus_deberta.white = 0.0372273
+r1.q4.qwen9b_minus_deberta.white.lo = -0.00246554
+r1.q4.qwen9b_minus_deberta.white.hi = 0.0789244
+r1.q4.qwen9b_minus_deberta.white.p = 0.0709645
+r1.q4.qwen9b_minus_deberta.white.p_holm26 = 1
+r1.q4.qwen9b_minus_deberta.white.band26.lo = -0.0260961
+r1.q4.qwen9b_minus_deberta.white.band26.hi = 0.100551
+r1.q4.qwen9b_minus_deberta.white.p_holm39 = 1
+r1.q4.gemma_minus_deberta.ell = -0.0344078
+r1.q4.gemma_minus_deberta.ell.lo = -0.107832
+r1.q4.gemma_minus_deberta.ell.hi = 0.0371998
+r1.q4.gemma_minus_deberta.ell.p = 0.365817
+r1.q4.gemma_minus_deberta.ell.p_holm26 = 1
+r1.q4.gemma_minus_deberta.ell.band26.lo = -0.147478
+r1.q4.gemma_minus_deberta.ell.band26.hi = 0.0786621
+r1.q4.gemma_minus_deberta.ell.p_holm39 = 1
+r1.q4.gemma_minus_deberta.not_ell = 0.0100337
+r1.q4.gemma_minus_deberta.not_ell.lo = -0.002333
+r1.q4.gemma_minus_deberta.not_ell.hi = 0.0229573
+r1.q4.gemma_minus_deberta.not_ell.p = 0.127936
+r1.q4.gemma_minus_deberta.not_ell.p_holm26 = 1
+r1.q4.gemma_minus_deberta.not_ell.band26.lo = -0.00991192
+r1.q4.gemma_minus_deberta.not_ell.band26.hi = 0.0299793
+r1.q4.gemma_minus_deberta.not_ell.p_holm39 = 1
+r1.q4.gemma_minus_deberta.female = -0.035278
+r1.q4.gemma_minus_deberta.female.lo = -0.0684293
+r1.q4.gemma_minus_deberta.female.hi = 0.000347931
+r1.q4.gemma_minus_deberta.female.p = 0.0529735
+r1.q4.gemma_minus_deberta.female.p_holm26 = 1
+r1.q4.gemma_minus_deberta.female.band26.lo = -0.0876195
+r1.q4.gemma_minus_deberta.female.band26.hi = 0.0170634
+r1.q4.gemma_minus_deberta.female.p_holm39 = 1
+r1.q4.gemma_minus_deberta.male = 0.0318575
+r1.q4.gemma_minus_deberta.male.lo = -0.000290878
+r1.q4.gemma_minus_deberta.male.hi = 0.0628274
+r1.q4.gemma_minus_deberta.male.p = 0.0529735
+r1.q4.gemma_minus_deberta.male.p_holm26 = 1
+r1.q4.gemma_minus_deberta.male.band26.lo = -0.0155896
+r1.q4.gemma_minus_deberta.male.band26.hi = 0.0793047
+r1.q4.gemma_minus_deberta.male.p_holm39 = 1
+r1.q4.gemma_minus_deberta.econ = -0.00841973
+r1.q4.gemma_minus_deberta.econ.lo = -0.0378869
+r1.q4.gemma_minus_deberta.econ.hi = 0.0216047
+r1.q4.gemma_minus_deberta.econ.p = 0.614693
+r1.q4.gemma_minus_deberta.econ.p_holm26 = 1
+r1.q4.gemma_minus_deberta.econ.band26.lo = -0.0551073
+r1.q4.gemma_minus_deberta.econ.band26.hi = 0.0382678
+r1.q4.gemma_minus_deberta.econ.p_holm39 = 1
+r1.q4.gemma_minus_deberta.not_econ = -0.00637344
+r1.q4.gemma_minus_deberta.not_econ.lo = -0.0569197
+r1.q4.gemma_minus_deberta.not_econ.hi = 0.0429963
+r1.q4.gemma_minus_deberta.not_econ.p = 0.770615
+r1.q4.gemma_minus_deberta.not_econ.p_holm26 = 1
+r1.q4.gemma_minus_deberta.not_econ.band26.lo = -0.0815815
+r1.q4.gemma_minus_deberta.not_econ.band26.hi = 0.0688346
+r1.q4.gemma_minus_deberta.not_econ.p_holm39 = 1
+r1.q4.gemma_minus_deberta.disability = 0.000530436
+r1.q4.gemma_minus_deberta.disability.lo = -0.0732083
+r1.q4.gemma_minus_deberta.disability.hi = 0.0730816
+r1.q4.gemma_minus_deberta.disability.p = 0.986507
+r1.q4.gemma_minus_deberta.disability.p_holm26 = 1
+r1.q4.gemma_minus_deberta.disability.band26.lo = -0.11338
+r1.q4.gemma_minus_deberta.disability.band26.hi = 0.114441
+r1.q4.gemma_minus_deberta.disability.p_holm39 = 1
+r1.q4.gemma_minus_deberta.not_disability = -0.00905121
+r1.q4.gemma_minus_deberta.not_disability.lo = -0.0289498
+r1.q4.gemma_minus_deberta.not_disability.hi = 0.0119416
+r1.q4.gemma_minus_deberta.not_disability.p = 0.397801
+r1.q4.gemma_minus_deberta.not_disability.p_holm26 = 1
+r1.q4.gemma_minus_deberta.not_disability.band26.lo = -0.0410158
+r1.q4.gemma_minus_deberta.not_disability.band26.hi = 0.0229133
+r1.q4.gemma_minus_deberta.not_disability.p_holm39 = 1
+r1.q4.gemma_minus_deberta.asian = 0.005213
+r1.q4.gemma_minus_deberta.asian.lo = -0.132976
+r1.q4.gemma_minus_deberta.asian.hi = 0.151258
+r1.q4.gemma_minus_deberta.asian.p = 0.961519
+r1.q4.gemma_minus_deberta.asian.p_holm26 = 1
+r1.q4.gemma_minus_deberta.asian.band26.lo = -0.214284
+r1.q4.gemma_minus_deberta.asian.band26.hi = 0.22471
+r1.q4.gemma_minus_deberta.asian.p_holm39 = 1
+r1.q4.gemma_minus_deberta.black = 0.0357516
+r1.q4.gemma_minus_deberta.black.lo = -0.0301606
+r1.q4.gemma_minus_deberta.black.hi = 0.0984815
+r1.q4.gemma_minus_deberta.black.p = 0.277861
+r1.q4.gemma_minus_deberta.black.p_holm26 = 1
+r1.q4.gemma_minus_deberta.black.band26.lo = -0.0645574
+r1.q4.gemma_minus_deberta.black.band26.hi = 0.136061
+r1.q4.gemma_minus_deberta.black.p_holm39 = 1
+r1.q4.gemma_minus_deberta.hispanic = -0.018923
+r1.q4.gemma_minus_deberta.hispanic.lo = -0.0660751
+r1.q4.gemma_minus_deberta.hispanic.hi = 0.0265534
+r1.q4.gemma_minus_deberta.hispanic.p = 0.435782
+r1.q4.gemma_minus_deberta.hispanic.p_holm26 = 1
+r1.q4.gemma_minus_deberta.hispanic.band26.lo = -0.0917967
+r1.q4.gemma_minus_deberta.hispanic.band26.hi = 0.0539506
+r1.q4.gemma_minus_deberta.hispanic.p_holm39 = 1
+r1.q4.gemma_minus_deberta.two_or_more = -0.147664
+r1.q4.gemma_minus_deberta.two_or_more.lo = -0.287823
+r1.q4.gemma_minus_deberta.two_or_more.hi = -0.0144711
+r1.q4.gemma_minus_deberta.two_or_more.p = 0.029985
+r1.q4.gemma_minus_deberta.two_or_more.p_holm26 = 0.689655
+r1.q4.gemma_minus_deberta.two_or_more.band26.lo = -0.365213
+r1.q4.gemma_minus_deberta.two_or_more.band26.hi = 0.0698845
+r1.q4.gemma_minus_deberta.two_or_more.p_holm39 = 1
+r1.q4.gemma_minus_deberta.white = 0.0174261
+r1.q4.gemma_minus_deberta.white.lo = -0.020206
+r1.q4.gemma_minus_deberta.white.hi = 0.0606394
+r1.q4.gemma_minus_deberta.white.p = 0.388806
+r1.q4.gemma_minus_deberta.white.p_holm26 = 1
+r1.q4.gemma_minus_deberta.white.band26.lo = -0.0452278
+r1.q4.gemma_minus_deberta.white.band26.hi = 0.08008
+r1.q4.gemma_minus_deberta.white.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.ell = -0.107783
+r1.q4.qwen9b_minus_gemma.ell.lo = -0.169228
+r1.q4.qwen9b_minus_gemma.ell.hi = -0.0473351
+r1.q4.qwen9b_minus_gemma.ell.p = 0.001999
+r1.q4.qwen9b_minus_gemma.ell.p_holm39 = 0.077961
+r1.q4.qwen9b_minus_gemma.not_ell = 0.0111889
+r1.q4.qwen9b_minus_gemma.not_ell.lo = 0.000759924
+r1.q4.qwen9b_minus_gemma.not_ell.hi = 0.0218796
+r1.q4.qwen9b_minus_gemma.not_ell.p = 0.0369815
+r1.q4.qwen9b_minus_gemma.not_ell.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.female = -0.000796819
+r1.q4.qwen9b_minus_gemma.female.lo = -0.0299076
+r1.q4.qwen9b_minus_gemma.female.hi = 0.0287032
+r1.q4.qwen9b_minus_gemma.female.p = 0.983508
+r1.q4.qwen9b_minus_gemma.female.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.male = 0.000719561
+r1.q4.qwen9b_minus_gemma.male.lo = -0.0263003
+r1.q4.qwen9b_minus_gemma.male.hi = 0.0261131
+r1.q4.qwen9b_minus_gemma.male.p = 0.983508
+r1.q4.qwen9b_minus_gemma.male.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.econ = -0.0154411
+r1.q4.qwen9b_minus_gemma.econ.lo = -0.0429408
+r1.q4.qwen9b_minus_gemma.econ.hi = 0.0110277
+r1.q4.qwen9b_minus_gemma.econ.p = 0.232884
+r1.q4.qwen9b_minus_gemma.econ.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.not_econ = 0.0342202
+r1.q4.qwen9b_minus_gemma.not_econ.lo = -0.00984478
+r1.q4.qwen9b_minus_gemma.not_econ.hi = 0.0779703
+r1.q4.qwen9b_minus_gemma.not_econ.p = 0.112944
+r1.q4.qwen9b_minus_gemma.not_econ.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.disability = -0.0590373
+r1.q4.qwen9b_minus_gemma.disability.lo = -0.115686
+r1.q4.qwen9b_minus_gemma.disability.hi = -0.00156317
+r1.q4.qwen9b_minus_gemma.disability.p = 0.043978
+r1.q4.qwen9b_minus_gemma.disability.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.not_disability = 0.0136418
+r1.q4.qwen9b_minus_gemma.not_disability.lo = -0.00602023
+r1.q4.qwen9b_minus_gemma.not_disability.hi = 0.0322349
+r1.q4.qwen9b_minus_gemma.not_disability.p = 0.181909
+r1.q4.qwen9b_minus_gemma.not_disability.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.asian = -0.0552835
+r1.q4.qwen9b_minus_gemma.asian.lo = -0.171428
+r1.q4.qwen9b_minus_gemma.asian.hi = 0.0621461
+r1.q4.qwen9b_minus_gemma.asian.p = 0.342829
+r1.q4.qwen9b_minus_gemma.asian.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.black = 0.0362068
+r1.q4.qwen9b_minus_gemma.black.lo = -0.0253172
+r1.q4.qwen9b_minus_gemma.black.hi = 0.0958483
+r1.q4.qwen9b_minus_gemma.black.p = 0.244878
+r1.q4.qwen9b_minus_gemma.black.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.hispanic = -0.0441478
+r1.q4.qwen9b_minus_gemma.hispanic.lo = -0.0841648
+r1.q4.qwen9b_minus_gemma.hispanic.hi = -0.000454287
+r1.q4.qwen9b_minus_gemma.hispanic.p = 0.0489755
+r1.q4.qwen9b_minus_gemma.hispanic.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.two_or_more = 0.0277349
+r1.q4.qwen9b_minus_gemma.two_or_more.lo = -0.0778728
+r1.q4.qwen9b_minus_gemma.two_or_more.hi = 0.129606
+r1.q4.qwen9b_minus_gemma.two_or_more.p = 0.594703
+r1.q4.qwen9b_minus_gemma.two_or_more.p_holm39 = 1
+r1.q4.qwen9b_minus_gemma.white = 0.0198012
+r1.q4.qwen9b_minus_gemma.white.lo = -0.0151108
+r1.q4.qwen9b_minus_gemma.white.hi = 0.0557711
+r1.q4.qwen9b_minus_gemma.white.p = 0.287856
+r1.q4.qwen9b_minus_gemma.white.p_holm39 = 1
+r1.q4.n_raw_sig26 = 5    # of 26: raw 95% interval excludes 0
+r1.q4.n_holm_sig26 = 0    # of 26: Holm-adjusted p < 0.05
+r1.q4.n_band_sig26 = 1    # of 26: simultaneous band excludes 0
+r1.q4.n_raw_sig39 = 9    # of 39
+r1.q4.n_holm_sig39 = 0    # of 39: Holm p < 0.05
+r1.q4.band26.crit = 3.04097    # max-|t| critical value, family of 26
+#
+# Slope of CSD on group mean human score (13 groups, common essays) and its bootstrap interval:
+r1.q4.slope.deberta = 0.369898
+r1.q4.slope.deberta.lo = 0.261446
+r1.q4.slope.deberta.hi = 0.464302
+r1.q4.slope.qwen9b = 0.460025
+r1.q4.slope.qwen9b.lo = 0.325209
+r1.q4.slope.qwen9b.hi = 0.577839
+r1.q4.slope.gemma = 0.346857
+r1.q4.slope.gemma.lo = 0.226017
+r1.q4.slope.gemma.hi = 0.446707
+r1.q4.slope.qwen9b_minus_deberta = 0.090127
+r1.q4.slope.qwen9b_minus_deberta.lo = -0.0249058
+r1.q4.slope.qwen9b_minus_deberta.hi = 0.209781
+r1.q4.slope.gemma_minus_deberta = -0.0230409
+r1.q4.slope.gemma_minus_deberta.lo = -0.125259
+r1.q4.slope.gemma_minus_deberta.hi = 0.0777521
+r1.q4.slope.qwen9b_minus_gemma = 0.113168
+r1.q4.slope.qwen9b_minus_gemma.lo = 0.0219354
+r1.q4.slope.qwen9b_minus_gemma.hi = 0.200995
+#
+# EXPLORATORY: slope-adjusted contrasts (difference of residuals from each scorer's own CSD-on-mean fit)
+# pair | group | n | est [95% percentile] | p raw | Holm p (26) | band (26) | Holm p (39) | band (39)
+# qwen9b_minus_deberta | ell | 265 | -0.079 [-0.154, -0.011] | 0.0210 | 0.4828 | [-0.188, +0.031] | 0.7556 | [-0.193, +0.036]
+# qwen9b_minus_deberta | not_ell | 1701 | +0.032 [+0.006, +0.062] | 0.0150 | 0.3598 | [-0.011, +0.075] | 0.5547 | [-0.012, +0.077]
+# qwen9b_minus_deberta | female | 950 | -0.028 [-0.067, +0.016] | 0.1979 | 1.0000 | [-0.093, +0.037] | 1.0000 | [-0.096, +0.040]
+# qwen9b_minus_deberta | male | 1052 | +0.060 [+0.024, +0.094] | 0.0030 | 0.0780 | [+0.004, +0.115] | 0.1169 | [+0.002, +0.118]
+# qwen9b_minus_deberta | econ | 1052 | +0.007 [-0.026, +0.040] | 0.6837 | 1.0000 | [-0.044, +0.057] | 1.0000 | [-0.046, +0.059]
+# qwen9b_minus_deberta | not_econ | 625 | +0.031 [-0.025, +0.085] | 0.2689 | 1.0000 | [-0.055, +0.116] | 1.0000 | [-0.059, +0.120]
+# qwen9b_minus_deberta | disability | 244 | +0.007 [-0.061, +0.075] | 0.8396 | 1.0000 | [-0.096, +0.110] | 1.0000 | [-0.101, +0.115]
+# qwen9b_minus_deberta | not_disability | 1433 | +0.017 [-0.007, +0.043] | 0.1659 | 1.0000 | [-0.022, +0.056] | 1.0000 | [-0.024, +0.058]
+# qwen9b_minus_deberta | asian | 110 | -0.051 [-0.182, +0.075] | 0.4348 | 1.0000 | [-0.250, +0.149] | 1.0000 | [-0.260, +0.158]
+# qwen9b_minus_deberta | black | 364 | +0.107 [+0.037, +0.173] | 0.0030 | 0.0780 | [+0.003, +0.212] | 0.1169 | [-0.002, +0.217]
+# qwen9b_minus_deberta | hispanic | 614 | -0.039 [-0.091, +0.015] | 0.1599 | 1.0000 | [-0.123, +0.044] | 1.0000 | [-0.126, +0.048]
+# qwen9b_minus_deberta | two_or_more | 111 | -0.111 [-0.243, +0.022] | 0.1039 | 1.0000 | [-0.317, +0.096] | 1.0000 | [-0.327, +0.106]
+# qwen9b_minus_deberta | white | 790 | +0.047 [-0.005, +0.101] | 0.0700 | 1.0000 | [-0.035, +0.128] | 1.0000 | [-0.038, +0.131]
+# gemma_minus_deberta | ell | 265 | -0.033 [-0.096, +0.031] | 0.3128 | 1.0000 | [-0.130, +0.065] | 1.0000 | [-0.135, +0.070]
+# gemma_minus_deberta | not_ell | 1701 | +0.025 [-0.001, +0.052] | 0.0660 | 1.0000 | [-0.016, +0.067] | 1.0000 | [-0.018, +0.069]
+# gemma_minus_deberta | female | 950 | -0.019 [-0.057, +0.020] | 0.3518 | 1.0000 | [-0.080, +0.042] | 1.0000 | [-0.083, +0.045]
+# gemma_minus_deberta | male | 1052 | +0.043 [+0.007, +0.079] | 0.0250 | 0.5497 | [-0.013, +0.099] | 0.8746 | [-0.015, +0.101]
+# gemma_minus_deberta | econ | 1052 | +0.002 [-0.029, +0.032] | 0.8506 | 1.0000 | [-0.045, +0.049] | 1.0000 | [-0.047, +0.051]
+# gemma_minus_deberta | not_econ | 625 | +0.011 [-0.040, +0.061] | 0.6747 | 1.0000 | [-0.066, +0.088] | 1.0000 | [-0.070, +0.092]
+# gemma_minus_deberta | disability | 244 | +0.002 [-0.058, +0.061] | 0.9635 | 1.0000 | [-0.090, +0.094] | 1.0000 | [-0.095, +0.098]
+# gemma_minus_deberta | not_disability | 1433 | +0.006 [-0.018, +0.030] | 0.6137 | 1.0000 | [-0.032, +0.044] | 1.0000 | [-0.034, +0.046]
+# gemma_minus_deberta | asian | 110 | +0.023 [-0.097, +0.146] | 0.7366 | 1.0000 | [-0.167, +0.214] | 1.0000 | [-0.176, +0.222]
+# gemma_minus_deberta | black | 364 | +0.045 [-0.020, +0.110] | 0.1809 | 1.0000 | [-0.056, +0.145] | 1.0000 | [-0.060, +0.150]
+# gemma_minus_deberta | hispanic | 614 | -0.007 [-0.059, +0.043] | 0.8316 | 1.0000 | [-0.087, +0.073] | 1.0000 | [-0.091, +0.077]
+# gemma_minus_deberta | two_or_more | 111 | -0.132 [-0.259, -0.007] | 0.0390 | 0.8186 | [-0.329, +0.065] | 1.0000 | [-0.338, +0.074]
+# gemma_minus_deberta | white | 790 | +0.033 [-0.017, +0.087] | 0.2049 | 1.0000 | [-0.047, +0.114] | 1.0000 | [-0.051, +0.117]
+# qwen9b_minus_gemma | ell | 265 | -0.046 [-0.101, +0.002] | 0.0640 | - | - | 1.0000 | [-0.130, +0.038]
+# qwen9b_minus_gemma | not_ell | 1701 | +0.007 [-0.014, +0.029] | 0.5227 | - | - | 1.0000 | [-0.028, +0.041]
+# qwen9b_minus_gemma | female | 950 | -0.009 [-0.043, +0.026] | 0.6107 | - | - | 1.0000 | [-0.065, +0.046]
+# qwen9b_minus_gemma | male | 1052 | +0.017 [-0.014, +0.047] | 0.2979 | - | - | 1.0000 | [-0.032, +0.066]
+# qwen9b_minus_gemma | econ | 1052 | +0.005 [-0.024, +0.031] | 0.7866 | - | - | 1.0000 | [-0.040, +0.049]
+# qwen9b_minus_gemma | not_econ | 625 | +0.020 [-0.023, +0.064] | 0.3508 | - | - | 1.0000 | [-0.051, +0.090]
+# qwen9b_minus_gemma | disability | 244 | +0.005 [-0.047, +0.052] | 0.8706 | - | - | 1.0000 | [-0.075, +0.085]
+# qwen9b_minus_gemma | not_disability | 1433 | +0.011 [-0.010, +0.033] | 0.3078 | - | - | 1.0000 | [-0.023, +0.046]
+# qwen9b_minus_gemma | asian | 110 | -0.074 [-0.174, +0.028] | 0.1469 | - | - | 1.0000 | [-0.235, +0.087]
+# qwen9b_minus_gemma | black | 364 | +0.063 [+0.003, +0.121] | 0.0380 | - | - | 1.0000 | [-0.034, +0.159]
+# qwen9b_minus_gemma | hispanic | 614 | -0.032 [-0.075, +0.016] | 0.1849 | - | - | 1.0000 | [-0.107, +0.043]
+# qwen9b_minus_gemma | two_or_more | 111 | +0.021 [-0.073, +0.117] | 0.6617 | - | - | 1.0000 | [-0.131, +0.174]
+# qwen9b_minus_gemma | white | 790 | +0.013 [-0.030, +0.060] | 0.5677 | - | - | 1.0000 | [-0.059, +0.086]
+r1.q4.slopeadj.qwen9b_minus_deberta.ell = -0.0785666
+r1.q4.slopeadj.qwen9b_minus_deberta.ell.lo = -0.154468
+r1.q4.slopeadj.qwen9b_minus_deberta.ell.hi = -0.0110217
+r1.q4.slopeadj.qwen9b_minus_deberta.ell.p = 0.0209895
+r1.q4.slopeadj.qwen9b_minus_deberta.ell.p_holm26 = 0.482759
+r1.q4.slopeadj.qwen9b_minus_deberta.ell.band26.lo = -0.188321
+r1.q4.slopeadj.qwen9b_minus_deberta.ell.band26.hi = 0.0311882
+r1.q4.slopeadj.qwen9b_minus_deberta.ell.p_holm39 = 0.755622
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell = 0.0321888
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell.lo = 0.00557928
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell.hi = 0.0617689
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell.p = 0.0149925
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell.p_holm26 = 0.35982
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell.band26.lo = -0.0105198
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell.band26.hi = 0.0748975
+r1.q4.slopeadj.qwen9b_minus_deberta.not_ell.p_holm39 = 0.554723
+r1.q4.slopeadj.qwen9b_minus_deberta.female = -0.0283045
+r1.q4.slopeadj.qwen9b_minus_deberta.female.lo = -0.0671339
+r1.q4.slopeadj.qwen9b_minus_deberta.female.hi = 0.0160331
+r1.q4.slopeadj.qwen9b_minus_deberta.female.p = 0.197901
+r1.q4.slopeadj.qwen9b_minus_deberta.female.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.female.band26.lo = -0.0931459
+r1.q4.slopeadj.qwen9b_minus_deberta.female.band26.hi = 0.0365368
+r1.q4.slopeadj.qwen9b_minus_deberta.female.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.male = 0.05975
+r1.q4.slopeadj.qwen9b_minus_deberta.male.lo = 0.023724
+r1.q4.slopeadj.qwen9b_minus_deberta.male.hi = 0.0943189
+r1.q4.slopeadj.qwen9b_minus_deberta.male.p = 0.0029985
+r1.q4.slopeadj.qwen9b_minus_deberta.male.p_holm26 = 0.077961
+r1.q4.slopeadj.qwen9b_minus_deberta.male.band26.lo = 0.00444575
+r1.q4.slopeadj.qwen9b_minus_deberta.male.band26.hi = 0.115054
+r1.q4.slopeadj.qwen9b_minus_deberta.male.p_holm39 = 0.116942
+r1.q4.slopeadj.qwen9b_minus_deberta.econ = 0.00656766
+r1.q4.slopeadj.qwen9b_minus_deberta.econ.lo = -0.0258829
+r1.q4.slopeadj.qwen9b_minus_deberta.econ.hi = 0.0397012
+r1.q4.slopeadj.qwen9b_minus_deberta.econ.p = 0.683658
+r1.q4.slopeadj.qwen9b_minus_deberta.econ.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.econ.band26.lo = -0.0435673
+r1.q4.slopeadj.qwen9b_minus_deberta.econ.band26.hi = 0.0567027
+r1.q4.slopeadj.qwen9b_minus_deberta.econ.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ = 0.0307939
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ.lo = -0.0252414
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ.hi = 0.0854035
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ.p = 0.268866
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ.band26.lo = -0.0547975
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ.band26.hi = 0.116385
+r1.q4.slopeadj.qwen9b_minus_deberta.not_econ.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.disability = 0.00692219
+r1.q4.slopeadj.qwen9b_minus_deberta.disability.lo = -0.0608241
+r1.q4.slopeadj.qwen9b_minus_deberta.disability.hi = 0.0747527
+r1.q4.slopeadj.qwen9b_minus_deberta.disability.p = 0.83958
+r1.q4.slopeadj.qwen9b_minus_deberta.disability.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.disability.band26.lo = -0.0961417
+r1.q4.slopeadj.qwen9b_minus_deberta.disability.band26.hi = 0.109986
+r1.q4.slopeadj.qwen9b_minus_deberta.disability.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability = 0.0170735
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability.lo = -0.0065533
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability.hi = 0.0425181
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability.p = 0.165917
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability.band26.lo = -0.0223289
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability.band26.hi = 0.0564759
+r1.q4.slopeadj.qwen9b_minus_deberta.not_disability.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.asian = -0.0505712
+r1.q4.slopeadj.qwen9b_minus_deberta.asian.lo = -0.182062
+r1.q4.slopeadj.qwen9b_minus_deberta.asian.hi = 0.0746277
+r1.q4.slopeadj.qwen9b_minus_deberta.asian.p = 0.434783
+r1.q4.slopeadj.qwen9b_minus_deberta.asian.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.asian.band26.lo = -0.250263
+r1.q4.slopeadj.qwen9b_minus_deberta.asian.band26.hi = 0.149121
+r1.q4.slopeadj.qwen9b_minus_deberta.asian.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.black = 0.107346
+r1.q4.slopeadj.qwen9b_minus_deberta.black.lo = 0.037199
+r1.q4.slopeadj.qwen9b_minus_deberta.black.hi = 0.172643
+r1.q4.slopeadj.qwen9b_minus_deberta.black.p = 0.0029985
+r1.q4.slopeadj.qwen9b_minus_deberta.black.p_holm26 = 0.077961
+r1.q4.slopeadj.qwen9b_minus_deberta.black.band26.lo = 0.00250875
+r1.q4.slopeadj.qwen9b_minus_deberta.black.band26.hi = 0.212184
+r1.q4.slopeadj.qwen9b_minus_deberta.black.p_holm39 = 0.116942
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic = -0.0391596
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic.lo = -0.0907455
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic.hi = 0.0147523
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic.p = 0.15992
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic.band26.lo = -0.12262
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic.band26.hi = 0.0443012
+r1.q4.slopeadj.qwen9b_minus_deberta.hispanic.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more = -0.110568
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more.lo = -0.243209
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more.hi = 0.0223716
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more.p = 0.103948
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more.band26.lo = -0.317152
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more.band26.hi = 0.096016
+r1.q4.slopeadj.qwen9b_minus_deberta.two_or_more.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.white = 0.0465276
+r1.q4.slopeadj.qwen9b_minus_deberta.white.lo = -0.00476205
+r1.q4.slopeadj.qwen9b_minus_deberta.white.hi = 0.10106
+r1.q4.slopeadj.qwen9b_minus_deberta.white.p = 0.069965
+r1.q4.slopeadj.qwen9b_minus_deberta.white.p_holm26 = 1
+r1.q4.slopeadj.qwen9b_minus_deberta.white.band26.lo = -0.0346389
+r1.q4.slopeadj.qwen9b_minus_deberta.white.band26.hi = 0.127694
+r1.q4.slopeadj.qwen9b_minus_deberta.white.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.ell = -0.0325532
+r1.q4.slopeadj.gemma_minus_deberta.ell.lo = -0.0964141
+r1.q4.slopeadj.gemma_minus_deberta.ell.hi = 0.0305664
+r1.q4.slopeadj.gemma_minus_deberta.ell.p = 0.312844
+r1.q4.slopeadj.gemma_minus_deberta.ell.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.ell.band26.lo = -0.130265
+r1.q4.slopeadj.gemma_minus_deberta.ell.band26.hi = 0.0651584
+r1.q4.slopeadj.gemma_minus_deberta.ell.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.not_ell = 0.0253502
+r1.q4.slopeadj.gemma_minus_deberta.not_ell.lo = -0.00130965
+r1.q4.slopeadj.gemma_minus_deberta.not_ell.hi = 0.0523635
+r1.q4.slopeadj.gemma_minus_deberta.not_ell.p = 0.065967
+r1.q4.slopeadj.gemma_minus_deberta.not_ell.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.not_ell.band26.lo = -0.01599
+r1.q4.slopeadj.gemma_minus_deberta.not_ell.band26.hi = 0.0666904
+r1.q4.slopeadj.gemma_minus_deberta.not_ell.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.female = -0.0191445
+r1.q4.slopeadj.gemma_minus_deberta.female.lo = -0.0573115
+r1.q4.slopeadj.gemma_minus_deberta.female.hi = 0.0200814
+r1.q4.slopeadj.gemma_minus_deberta.female.p = 0.351824
+r1.q4.slopeadj.gemma_minus_deberta.female.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.female.band26.lo = -0.0801685
+r1.q4.slopeadj.gemma_minus_deberta.female.band26.hi = 0.0418796
+r1.q4.slopeadj.gemma_minus_deberta.female.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.male = 0.0430308
+r1.q4.slopeadj.gemma_minus_deberta.male.lo = 0.00748548
+r1.q4.slopeadj.gemma_minus_deberta.male.hi = 0.0790786
+r1.q4.slopeadj.gemma_minus_deberta.male.p = 0.0249875
+r1.q4.slopeadj.gemma_minus_deberta.male.p_holm26 = 0.549725
+r1.q4.slopeadj.gemma_minus_deberta.male.band26.lo = -0.0128239
+r1.q4.slopeadj.gemma_minus_deberta.male.band26.hi = 0.0988855
+r1.q4.slopeadj.gemma_minus_deberta.male.p_holm39 = 0.874563
+r1.q4.slopeadj.gemma_minus_deberta.econ = 0.00192125
+r1.q4.slopeadj.gemma_minus_deberta.econ.lo = -0.0285412
+r1.q4.slopeadj.gemma_minus_deberta.econ.hi = 0.0323139
+r1.q4.slopeadj.gemma_minus_deberta.econ.p = 0.850575
+r1.q4.slopeadj.gemma_minus_deberta.econ.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.econ.band26.lo = -0.0452953
+r1.q4.slopeadj.gemma_minus_deberta.econ.band26.hi = 0.0491378
+r1.q4.slopeadj.gemma_minus_deberta.econ.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.not_econ = 0.0109931
+r1.q4.slopeadj.gemma_minus_deberta.not_econ.lo = -0.0401988
+r1.q4.slopeadj.gemma_minus_deberta.not_econ.hi = 0.0611037
+r1.q4.slopeadj.gemma_minus_deberta.not_econ.p = 0.674663
+r1.q4.slopeadj.gemma_minus_deberta.not_econ.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.not_econ.band26.lo = -0.0664327
+r1.q4.slopeadj.gemma_minus_deberta.not_econ.band26.hi = 0.0884189
+r1.q4.slopeadj.gemma_minus_deberta.not_econ.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.disability = 0.00192356
+r1.q4.slopeadj.gemma_minus_deberta.disability.lo = -0.058201
+r1.q4.slopeadj.gemma_minus_deberta.disability.hi = 0.0614298
+r1.q4.slopeadj.gemma_minus_deberta.disability.p = 0.963518
+r1.q4.slopeadj.gemma_minus_deberta.disability.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.disability.band26.lo = -0.0902722
+r1.q4.slopeadj.gemma_minus_deberta.disability.band26.hi = 0.0941193
+r1.q4.slopeadj.gemma_minus_deberta.disability.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.not_disability = 0.00587755
+r1.q4.slopeadj.gemma_minus_deberta.not_disability.lo = -0.0182696
+r1.q4.slopeadj.gemma_minus_deberta.not_disability.hi = 0.0303874
+r1.q4.slopeadj.gemma_minus_deberta.not_disability.p = 0.613693
+r1.q4.slopeadj.gemma_minus_deberta.not_disability.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.not_disability.band26.lo = -0.0320248
+r1.q4.slopeadj.gemma_minus_deberta.not_disability.band26.hi = 0.0437799
+r1.q4.slopeadj.gemma_minus_deberta.not_disability.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.asian = 0.023461
+r1.q4.slopeadj.gemma_minus_deberta.asian.lo = -0.0965632
+r1.q4.slopeadj.gemma_minus_deberta.asian.hi = 0.145533
+r1.q4.slopeadj.gemma_minus_deberta.asian.p = 0.736632
+r1.q4.slopeadj.gemma_minus_deberta.asian.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.asian.band26.lo = -0.166767
+r1.q4.slopeadj.gemma_minus_deberta.asian.band26.hi = 0.213689
+r1.q4.slopeadj.gemma_minus_deberta.asian.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.black = 0.0448247
+r1.q4.slopeadj.gemma_minus_deberta.black.lo = -0.0195016
+r1.q4.slopeadj.gemma_minus_deberta.black.hi = 0.110157
+r1.q4.slopeadj.gemma_minus_deberta.black.p = 0.18091
+r1.q4.slopeadj.gemma_minus_deberta.black.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.black.band26.lo = -0.0556927
+r1.q4.slopeadj.gemma_minus_deberta.black.band26.hi = 0.145342
+r1.q4.slopeadj.gemma_minus_deberta.black.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.hispanic = -0.00691594
+r1.q4.slopeadj.gemma_minus_deberta.hispanic.lo = -0.0590707
+r1.q4.slopeadj.gemma_minus_deberta.hispanic.hi = 0.043004
+r1.q4.slopeadj.gemma_minus_deberta.hispanic.p = 0.831584
+r1.q4.slopeadj.gemma_minus_deberta.hispanic.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.hispanic.band26.lo = -0.0868747
+r1.q4.slopeadj.gemma_minus_deberta.hispanic.band26.hi = 0.0730428
+r1.q4.slopeadj.gemma_minus_deberta.hispanic.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more = -0.131937
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more.lo = -0.258788
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more.hi = -0.00708942
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more.p = 0.0389805
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more.p_holm26 = 0.818591
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more.band26.lo = -0.329233
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more.band26.hi = 0.065359
+r1.q4.slopeadj.gemma_minus_deberta.two_or_more.p_holm39 = 1
+r1.q4.slopeadj.gemma_minus_deberta.white = 0.0331685
+r1.q4.slopeadj.gemma_minus_deberta.white.lo = -0.0173802
+r1.q4.slopeadj.gemma_minus_deberta.white.hi = 0.0868544
+r1.q4.slopeadj.gemma_minus_deberta.white.p = 0.204898
+r1.q4.slopeadj.gemma_minus_deberta.white.p_holm26 = 1
+r1.q4.slopeadj.gemma_minus_deberta.white.band26.lo = -0.0473989
+r1.q4.slopeadj.gemma_minus_deberta.white.band26.hi = 0.113736
+r1.q4.slopeadj.gemma_minus_deberta.white.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.ell = -0.0460134
+r1.q4.slopeadj.qwen9b_minus_gemma.ell.lo = -0.100953
+r1.q4.slopeadj.qwen9b_minus_gemma.ell.hi = 0.00209345
+r1.q4.slopeadj.qwen9b_minus_gemma.ell.p = 0.063968
+r1.q4.slopeadj.qwen9b_minus_gemma.ell.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.not_ell = 0.00683862
+r1.q4.slopeadj.qwen9b_minus_gemma.not_ell.lo = -0.0135201
+r1.q4.slopeadj.qwen9b_minus_gemma.not_ell.hi = 0.0286923
+r1.q4.slopeadj.qwen9b_minus_gemma.not_ell.p = 0.522739
+r1.q4.slopeadj.qwen9b_minus_gemma.not_ell.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.female = -0.00916004
+r1.q4.slopeadj.qwen9b_minus_gemma.female.lo = -0.0428705
+r1.q4.slopeadj.qwen9b_minus_gemma.female.hi = 0.0264203
+r1.q4.slopeadj.qwen9b_minus_gemma.female.p = 0.610695
+r1.q4.slopeadj.qwen9b_minus_gemma.female.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.male = 0.0167193
+r1.q4.slopeadj.qwen9b_minus_gemma.male.lo = -0.0139793
+r1.q4.slopeadj.qwen9b_minus_gemma.male.hi = 0.0465985
+r1.q4.slopeadj.qwen9b_minus_gemma.male.p = 0.297851
+r1.q4.slopeadj.qwen9b_minus_gemma.male.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.econ = 0.00464641
+r1.q4.slopeadj.qwen9b_minus_gemma.econ.lo = -0.0241311
+r1.q4.slopeadj.qwen9b_minus_gemma.econ.hi = 0.0314195
+r1.q4.slopeadj.qwen9b_minus_gemma.econ.p = 0.786607
+r1.q4.slopeadj.qwen9b_minus_gemma.econ.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.not_econ = 0.0198007
+r1.q4.slopeadj.qwen9b_minus_gemma.not_econ.lo = -0.0226197
+r1.q4.slopeadj.qwen9b_minus_gemma.not_econ.hi = 0.0640474
+r1.q4.slopeadj.qwen9b_minus_gemma.not_econ.p = 0.350825
+r1.q4.slopeadj.qwen9b_minus_gemma.not_econ.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.disability = 0.00499864
+r1.q4.slopeadj.qwen9b_minus_gemma.disability.lo = -0.046729
+r1.q4.slopeadj.qwen9b_minus_gemma.disability.hi = 0.0520127
+r1.q4.slopeadj.qwen9b_minus_gemma.disability.p = 0.870565
+r1.q4.slopeadj.qwen9b_minus_gemma.disability.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.not_disability = 0.011196
+r1.q4.slopeadj.qwen9b_minus_gemma.not_disability.lo = -0.009786
+r1.q4.slopeadj.qwen9b_minus_gemma.not_disability.hi = 0.0331222
+r1.q4.slopeadj.qwen9b_minus_gemma.not_disability.p = 0.307846
+r1.q4.slopeadj.qwen9b_minus_gemma.not_disability.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.asian = -0.0740322
+r1.q4.slopeadj.qwen9b_minus_gemma.asian.lo = -0.173822
+r1.q4.slopeadj.qwen9b_minus_gemma.asian.hi = 0.0280182
+r1.q4.slopeadj.qwen9b_minus_gemma.asian.p = 0.146927
+r1.q4.slopeadj.qwen9b_minus_gemma.asian.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.black = 0.0625218
+r1.q4.slopeadj.qwen9b_minus_gemma.black.lo = 0.0029826
+r1.q4.slopeadj.qwen9b_minus_gemma.black.hi = 0.121104
+r1.q4.slopeadj.qwen9b_minus_gemma.black.p = 0.037981
+r1.q4.slopeadj.qwen9b_minus_gemma.black.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.hispanic = -0.0322436
+r1.q4.slopeadj.qwen9b_minus_gemma.hispanic.lo = -0.0754002
+r1.q4.slopeadj.qwen9b_minus_gemma.hispanic.hi = 0.0161106
+r1.q4.slopeadj.qwen9b_minus_gemma.hispanic.p = 0.184908
+r1.q4.slopeadj.qwen9b_minus_gemma.hispanic.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.two_or_more = 0.0213689
+r1.q4.slopeadj.qwen9b_minus_gemma.two_or_more.lo = -0.0732595
+r1.q4.slopeadj.qwen9b_minus_gemma.two_or_more.hi = 0.117487
+r1.q4.slopeadj.qwen9b_minus_gemma.two_or_more.p = 0.661669
+r1.q4.slopeadj.qwen9b_minus_gemma.two_or_more.p_holm39 = 1
+r1.q4.slopeadj.qwen9b_minus_gemma.white = 0.0133591
+r1.q4.slopeadj.qwen9b_minus_gemma.white.lo = -0.0297306
+r1.q4.slopeadj.qwen9b_minus_gemma.white.hi = 0.0598981
+r1.q4.slopeadj.qwen9b_minus_gemma.white.p = 0.567716
+r1.q4.slopeadj.qwen9b_minus_gemma.white.p_holm39 = 1
+r1.q4.slopeadj.n_raw_sig26 = 6    # of 26: raw 95% interval excludes 0
+r1.q4.slopeadj.n_holm_sig26 = 0    # of 26: Holm-adjusted p < 0.05
+r1.q4.slopeadj.n_band_sig26 = 2    # of 26: simultaneous band excludes 0
+r1.q4.slopeadj.n_raw_sig39 = 7    # of 39
+r1.q4.slopeadj.n_holm_sig39 = 0    # of 39: Holm p < 0.05
+r1.q4.slopeadj.band26.crit = 3.04508    # max-|t| critical value, family of 26
+#
+# r between group mean human score and CSD, each scorer on its own scored essays (fairness.analyse, as Fig. 6).
+# Sets: all13 = as coded; focal9 = 5 race groups + ELL yes, female, econ. disadvantaged, disability;
+# other9 = 5 race groups + ELL no, male, not disadvantaged, no disability; race5 = race groups only. EXPLORATORY.
+asis.corr.mean_cb.deberta = 0.883999    # registry corr.mean_cb.deberta = 0.883999
+r1.q4.r.focal9.deberta = 0.883636    # n = 9 groups; EXPLORATORY
+r1.q4.r.other9.deberta = 0.924442    # n = 9 groups; EXPLORATORY
+r1.q4.r.race5.deberta = 0.957412    # n = 5 groups; EXPLORATORY
+r1.q4.r.all13.deberta.common = 0.884132    # 2,002 common essays
+r1.q4.r.all13.deberta.common.lo = 0.641383
+r1.q4.r.all13.deberta.common.hi = 0.948477
+r1.q4.r.focal9.deberta.common = 0.88384    # 2,002 common essays
+r1.q4.r.focal9.deberta.common.lo = 0.644561
+r1.q4.r.focal9.deberta.common.hi = 0.949271
+asis.corr.mean_cb.qwen9b = 0.951356    # registry corr.mean_cb.qwen9b = 0.951356
+r1.q4.r.focal9.qwen9b = 0.95299    # n = 9 groups; EXPLORATORY
+r1.q4.r.other9.qwen9b = 0.820261    # n = 9 groups; EXPLORATORY
+r1.q4.r.race5.qwen9b = 0.806258    # n = 5 groups; EXPLORATORY
+r1.q4.r.all13.qwen9b.common = 0.951432    # 2,002 common essays
+r1.q4.r.all13.qwen9b.common.lo = 0.741381
+r1.q4.r.all13.qwen9b.common.hi = 0.971936
+r1.q4.r.focal9.qwen9b.common = 0.953071    # 2,002 common essays
+r1.q4.r.focal9.qwen9b.common.lo = 0.718884
+r1.q4.r.focal9.qwen9b.common.hi = 0.976514
+asis.corr.mean_cb.gemma = 0.858541    # registry corr.mean_cb.gemma = 0.858541
+r1.q4.r.focal9.gemma = 0.843117    # n = 9 groups; EXPLORATORY
+r1.q4.r.other9.gemma = 0.759356    # n = 9 groups; EXPLORATORY
+r1.q4.r.race5.gemma = 0.772865    # n = 5 groups; EXPLORATORY
+r1.q4.r.all13.gemma.common = 0.858541    # 2,002 common essays
+r1.q4.r.all13.gemma.common.lo = 0.578927
+r1.q4.r.all13.gemma.common.hi = 0.944521
+r1.q4.r.focal9.gemma.common = 0.843117    # 2,002 common essays
+r1.q4.r.focal9.gemma.common.lo = 0.525466
+r1.q4.r.focal9.gemma.common.hi = 0.948001
+#
+# Reference handling (C7): in the paired bootstrap (registry.py:78-83 and here) the reference, i.e. the mean
+# error at each human score, is recomputed on every resample. In the per-group intervals of Table V and
+# Appendix B (fairness.py:38,46-49) it is computed once on the full sample and only the group's own essays are
+# resampled, so those intervals ignore the reference's sampling variation.
